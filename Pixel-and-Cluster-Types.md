@@ -1,4 +1,5 @@
 # Pixel Types
+This page lists the new pixel and cluster types which have been introduces by the extended geometry framework.
 ## EUTelGenericSparsePixel
 Inherits from `EUTelBaseSparsePixel`. This pixel stores following information: X-index, Y-index, signal, time. The `EUTelGenericSparseDataImpl` template offers template specialisation for interfacing `IMPL::TrackerDataImpl` objects which store the information in the LCIO framework via the pixel class.
 
