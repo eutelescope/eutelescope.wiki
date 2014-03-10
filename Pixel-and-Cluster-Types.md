@@ -1,6 +1,6 @@
 # Pixel Types
 ## EUTelGenericSparsePixel
-Inherits from `EUTelBaseSparsePixel`. This pixel stores following information: X-index, Y-index, signal, time. The 'EUTelGenericSparseDataImpl' template offers template specialisation for interfacing `IMPL::TrackerDataImpl` objects which store the information in the LCIO framework via the pixel class.
+Inherits from `EUTelBaseSparsePixel`. This pixel stores following information: X-index, Y-index, signal, time. The `EUTelGenericSparseDataImpl` template offers template specialisation for interfacing `IMPL::TrackerDataImpl` objects which store the information in the LCIO framework via the pixel class.
 
 ## EUTelGeometricPixel
 Inherits from `EUTelGenericSparsePixel`. Stores the same information as the above pixel, but additionally the spatial X-position and Y-position, as well as information on the pixel dimensions, X- and Y-boundary. Again a `EUTelGenericSparseDataImpl` allows interfacing LCIO tracker data.
