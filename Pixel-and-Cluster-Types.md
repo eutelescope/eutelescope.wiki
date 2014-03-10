@@ -12,4 +12,5 @@ This class inherits from `EUTelSimpleVirtualCluster`. This is NOT `EUTelSimpleCl
 # Interfacing Sparse Data
 ## EUTelGenericSparseDataImpl
 This template class allows to either interface data stored compliant with `EUTelGenericSparsePixel` or `EUTelGeometricPixel`. The main work to be done is to correctly read/write the charge vector of LCIO tracker data objects.
+
 The most important methods are `getSparsePixelAt(int index, PixelType* pixel)` and `addSparsePixel(PixelType* pixel)`. Obviously PixelType can be of the same type as the template specialisation, i.e. a `EUTelGenericSparseDataImpl<EUTelGenericSparsePixel>` can get and add `EUTelGenericSparsePixel`s (and same for `EUTelGeometricPixel`). Additionally `EUTelGeometricPixel`s can be pushed onto a `EUTelGenericSparseDataImpl<EUTelGenericSparsePixel>`, meaning that only the X-index, Y-index, signal and time information will be stored. This gets rid of the necessity to downcast the `EUTelGeometricPixel` to an `EUTelGenericSparsePixel` before storing it.
