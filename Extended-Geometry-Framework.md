@@ -1,5 +1,4 @@
-# Extended Geometry Framework
-## Technical Details
-## Associated Classes
-## Geometry Descriptions
+### Technical Details
+### Associated Classes
+### Geometry Descriptions
 [[TGeo-geometry-description]]
