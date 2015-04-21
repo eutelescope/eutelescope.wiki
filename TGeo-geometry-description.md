@@ -13,5 +13,5 @@ This will render the top node (which is `volume_World_1`) without actually rende
 Probably you will miss some of your pixels in the sensor. This is due to the fact, that if a limit of rendered nodes is reached, no deeper nodes will be drawn. To change this you can use:
 * `Telescope->GetGeomPainter()->SetVisLevel(depth)`
 
-For `depth=1` you should see the top volume as well as the plane nodes. `depth=2` gives you the active area which is defined in the user specific implementation, if nothing changes between `depth=1` and `2` it is likely that these volumes have the same size as the sensor areas (which is fine). Even larger depths give more and more details. It should be noted that for values larger than the standard one root will get very slow.
+For `depth=1` you should see the top volume as well as the plane nodes. `depth=2` gives you the active area which is defined in the user specific implementation, if nothing changes between `depth=1` and `2` it is likely that these volumes have the same size as the sensor areas (which is fine). Even larger depths give more and more details. It should be noted that for values larger than the standard one ROOT will get very slow.
  
