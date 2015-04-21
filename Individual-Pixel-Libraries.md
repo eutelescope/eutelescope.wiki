@@ -4,4 +4,5 @@ To understand how a pixel layout it is crucial to understand ROOT's geometry lib
 
 ## TGeo
 Any volume in TGeo needs to have a [TGeoMedium](https://root.cern.ch/root/html/TGeoMedium.html) associated to it, a TGeoMedium requires a [TGeoMaterial](https://root.cern.ch/root/html/TGeoMaterial.html).
-In TGeo we will place [TGeoVolume](https://root.cern.ch/root/html/TGeoVolume.html)s which correspond to unpositioned volume objects. A very important feature is that we can place volumes within volumes to create a hierachic structure. Such placed volumes are called [TGeoNode](https://root.cern.ch/root/html/TGeoNode.html)s. 
+In TGeo we will place [TGeoVolume](https://root.cern.ch/root/html/TGeoVolume.html)s which correspond to unpositioned volume objects. A very important feature is that we can place volumes within volumes to create a hierachic structure. Such placed volumes are called [TGeoNode](https://root.cern.ch/root/html/TGeoNode.html)s.
+We place them by calling [TGeoVolume:AddNode](https://root.cern.ch/root/html/TGeoVolume.html#TGeoVolume:AddNode)
