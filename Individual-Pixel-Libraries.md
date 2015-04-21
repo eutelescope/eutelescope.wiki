@@ -1,3 +1,7 @@
-# Introduction
+## Introduction
 This tutorial explains how you implement your own pixel geometry description in EUTelescope. It will guide you step by step through an example based on an ATLAS four chip pixel layout.
 To understand how a pixel layout it is crucial to understand ROOT's geometry library TGeo. Here we try to summarise it briefly, a very detailed introduction is given in Chapter 18[ [pdf]](ftp://root.cern.ch/root/doc/18Geometry.pdf) of the ROOT manual.
+
+## TGeo
+Any volume in TGeo needs to have a [TGeoMedium](https://root.cern.ch/root/html/TGeoMedium.html) associated to it, a TGeoMedium requires a [TGeoMaterial](https://root.cern.ch/root/html/TGeoMaterial.html).
+In TGeo we will place [TGeoVolume](https://root.cern.ch/root/html/TGeoVolume.html)s which correspond to unpositioned volume objects. A very important feature is that we can place volumes within volumes to create a hierachic structure. Such placed volumes are called [TGeoNode](https://root.cern.ch/root/html/TGeoNode.html)s. 
