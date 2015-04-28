@@ -8,8 +8,8 @@ In TGeo we will place [TGeoVolume](https://root.cern.ch/root/html/TGeoVolume.htm
 We place them by calling [TGeoVolume:AddNode](https://root.cern.ch/root/html/TGeoVolume.html#TGeoVolume:AddNode). To create repeating structures it common to use [TGeoVolume:Divide](https://root.cern.ch/root/html/TGeoVolume.html#TGeoVolume:Divide), c.f. the documentation for the specific type annotation. If you want to subdivide the already divided volumes, you can repeatedly call TGeoVolume:Divide:
 
 `
-TGeoVolume* PixelVolume = _tGeoManager->MakeBox("region1",Si , 9.875, 8.4, 0.0125);
-//Divide the PixelVolume to create pixels
-TGeoVolume* Columns =  PixelVolume->Divide("col", 1 , 79, 0 , 1, 0, "N"); 
-Columns->Divide("pixel", 2 , 336, 0 , 1, 0, "N");
+    TGeoVolume* PixelVolume = _tGeoManager->MakeBox("region1",Si , 9.875, 8.4, 0.0125);
+    //Divide the PixelVolume to create pixels
+    TGeoVolume* Columns =  PixelVolume->Divide("col", 1 , 79, 0 , 1, 0, "N"); 
+    Columns->Divide("pixel", 2 , 336, 0 , 1, 0, "N");
 `
