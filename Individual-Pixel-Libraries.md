@@ -148,3 +148,7 @@ std::string FEI4FourChip::getPixName(int x, int y)
   return std::string( buffer ); 
 }
 ```
+
+## Implementing `std::pair<int, int> getPixIndex(char const *)`
+
+**nop nop nop**
