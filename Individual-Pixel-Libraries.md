@@ -7,9 +7,9 @@ To understand how a pixel layout it is crucial to understand ROOT's geometry lib
 Any volume in TGeo needs to have a [TGeoMedium](https://root.cern.ch/root/html/TGeoMedium.html) associated to it, a TGeoMedium requires a [TGeoMaterial](https://root.cern.ch/root/html/TGeoMaterial.html).
 ### Placement
 In TGeo we will place [TGeoVolume](https://root.cern.ch/root/html/TGeoVolume.html)s which correspond to unpositioned volume objects. A very important feature is that we can place volumes within volumes to create a hierachic structure. Such placed volumes are called [TGeoNode](https://root.cern.ch/root/html/TGeoNode.html)s.
-We place them by calling [TGeoVolume:AddNode](https://root.cern.ch/root/html/TGeoVolume.html#TGeoVolume:AddNode). 
+We place them by calling [TGeoVolume::AddNode](https://root.cern.ch/root/html/TGeoVolume.html#TGeoVolume:AddNode). 
 ### Volume Division
-To create repeating structures it common to use [TGeoVolume:Divide](https://root.cern.ch/root/html/TGeoVolume.html#TGeoVolume:Divide), _c.f._ the documentation for the specific type annotation. If you want to subdivide the already divided volumes, you can repeatedly call TGeoVolume:Divide:
+To create repeating structures it common to use [TGeoVolume::Divide](https://root.cern.ch/root/html/TGeoVolume.html#TGeoVolume:Divide), _c.f._ the documentation for the specific type annotation. If you want to subdivide the already divided volumes, you can repeatedly call TGeoVolume:Divide:
 ```C++
 TGeoVolume* PixelVolume = _tGeoManager->MakeBox("region1",Si , 10, 9, 0.0125);
 //Divide the PixelVolume to create pixels
@@ -53,7 +53,7 @@ TGeoVolume* normalRegion = _tGeoManager->MakeBox("fei4normreg",Si, 9.875, 8.4, 0
 TGeoVolume* centreRegion = _tGeoManager->MakeBox("fei4centreg",Si, 0.45, 8.4, 0.0125);
 ```
 
-Afterwards the pixel volumes have to be divided according to the required column and row count. The normal region has to be divided into 79 columns and 336 rows. Opoosed to thatm, the centre region only has two columns.
+Afterwards the pixel volumes have to be divided according to the required column and row count. The normal region has to be divided into 79 columns and 336 rows. Opposed to that, the centre region only has two columns.
 
 ```
 //Divide the regions to create pixels
@@ -63,3 +63,12 @@ normalCol->Divide("pixel", 2 , 336, 0 , 1, 0, "N");
 TGeoVolume* centreCol = centreRegion->Divide("col", 1 , 2, 0 , 1, 0, "N"); 
 centreCol->Divide("pixel", 2 , 336, 0 , 1, 0, "N");
 ``` 
+
+We can use these regions to create a double chip, for this we need to use TGeoVolume::AddNode.
+
+```
+//And place them to make a doublechip
+doublechip->AddNode(normalRegion, 1,  new TGeoTranslation(-10.325,0,0));
+doublechip->AddNode(centreRegion, 1);
+doublechip->AddNode(normalRegion, 2,  new TGeoTranslation(10.325,0,0));
+```
