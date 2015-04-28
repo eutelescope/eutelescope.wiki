@@ -64,7 +64,7 @@ TGeoVolume* centreCol = centreRegion->Divide("col", 1 , 2, 0 , 1, 0, "N");
 centreCol->Divide("pixel", 2 , 336, 0 , 1, 0, "N");
 ``` 
 
-We can use these regions to create a double chip, for this we need to use TGeoVolume::AddNode. As we place the same volume (normalRegion) multiple times, the `copy_no` argument has to be incremented when placing it the second time. Ownership of the [https://root.cern.ch/root/html/TGeoTranslation.html](TGeoTranslation) is again taken by ROOT. The translations correspond to the ones indicated in the picture above. Notice that we only translate in x-direction, as we are in the reference system of the double chip.
+We can use these regions to create a double chip, for this we need to use TGeoVolume::AddNode. As we place the same volume (normalRegion) multiple times, the `copy_no` argument has to be incremented when placing it the second time. Ownership of the [TGeoTranslation](https://root.cern.ch/root/html/TGeoTranslation.html) is again taken by ROOT. The translations correspond to the ones indicated in the picture above. Notice that we only translate in x-direction, as we are in the reference system of the double chip.
 
 ```C++
 //And place them to make a doublechip
