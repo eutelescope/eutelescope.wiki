@@ -52,3 +52,14 @@ TGeoVolume* doublechip = _tGeoManager->MakeBox("fei4double",Si, 20.2, 8.4, 0.012
 TGeoVolume* normalRegion = _tGeoManager->MakeBox("fei4normreg",Si, 9.875, 8.4, 0.0125);
 TGeoVolume* centreRegion = _tGeoManager->MakeBox("fei4centreg",Si, 0.45, 8.4, 0.0125);
 ```
+
+Afterwards the pixel volumes have to be divided according to the required column and row count. The normal region has to be divided into 79 columns and 336 rows. Opoosed to thatm, the centre region only has two columns.
+
+```
+//Divide the regions to create pixels
+TGeoVolume* normalCol =  normalRegion->Divide("col", 1 , 79, 0 , 1, 0, "N"); 
+normalCol->Divide("pixel", 2 , 336, 0 , 1, 0, "N");
+
+TGeoVolume* centreCol = centreRegion->Divide("col", 1 , 2, 0 , 1, 0, "N"); 
+centreCol->Divide("pixel", 2 , 336, 0 , 1, 0, "N");
+``` 
