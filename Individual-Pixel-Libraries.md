@@ -55,7 +55,7 @@ TGeoVolume* centreRegion = _tGeoManager->MakeBox("fei4centreg",Si, 0.45, 8.4, 0.
 
 Afterwards the pixel volumes have to be divided according to the required column and row count. The normal region has to be divided into 79 columns and 336 rows. Opposed to that, the centre region only has two columns.
 
-```
+```C++
 //Divide the regions to create pixels
 TGeoVolume* normalCol =  normalRegion->Divide("col", 1 , 79, 0 , 1, 0, "N"); 
 normalCol->Divide("pixel", 2 , 336, 0 , 1, 0, "N");
@@ -64,9 +64,9 @@ TGeoVolume* centreCol = centreRegion->Divide("col", 1 , 2, 0 , 1, 0, "N");
 centreCol->Divide("pixel", 2 , 336, 0 , 1, 0, "N");
 ``` 
 
-We can use these regions to create a double chip, for this we need to use TGeoVolume::AddNode.
+We can use these regions to create a double chip, for this we need to use TGeoVolume::AddNode. As we place the same volume (normalRegion) multiple times, the `copy_no` argument has to be incremented when placing it the second time. Ownership of the [https://root.cern.ch/root/html/TGeoTranslation.html](TGeoTranslation) is again taken by ROOT. The translations correspond to the ones indicated in the picture above. Notice that we only translate in x-direction, as we are in the reference system of the double chip.
 
-```
+```C++
 //And place them to make a doublechip
 doublechip->AddNode(normalRegion, 1,  new TGeoTranslation(-10.325,0,0));
 doublechip->AddNode(centreRegion, 1);
