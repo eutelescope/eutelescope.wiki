@@ -19,5 +19,8 @@ Columns->Divide("row", 2 , 336, 0 , 1, 0, "N");
 
 Above code will divide the 20x18 mm^2 area into 80 columns and them subsequently into 336 rows. If placed, the path to the corresponding nodes will be `region1_1\col_[1,80]\row_[1,336]` (note that TGeo starts to count at 1). If the `PixelVolume` is placed multiple times, `region1_1` will become `region1_X` where X is incremented for each placement.
 
+## Example: ATLAS Pixel Four Chip Modules
+
+The layout of the ATLAS four chip modules are depicted in the picture below. It is composed of two double chip modules placed on top of each other with a space of 1.58 mm between them. Each double chip modules has 336 rows and 160 columns. The two pixels in the centre are 0.45 mm long (in direction of columns) whereas the remaining ones are 0.25 mm. Every row has a height of 0.05 mm.
 
 ![](http://i.imgur.com/emQbdQr.jpg)
