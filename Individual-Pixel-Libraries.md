@@ -95,3 +95,54 @@ Finally we place two double chips (translated in y-direction) to create our four
 plane->AddNode(doublechip, 1, new TGeoTranslation(0,-9.19,0));
 plane->AddNode(doublechip, 2, new TGeoTranslation(0,9.19,0));
 ```
+
+## Implementing createRootDescr
+
+Using `_tGeoManager->GetVolume(planeVolume)` we obtain the correct volume in which our pixel layout has to be inserted. 
+```C++
+void  FEI4FourChip::createRootDescr(char const * planeVolume)
+{
+  //Get the plane as provided by the EUTelGeometryTelescopeGeoDescription
+  TGeoVolume* topplane =_tGeoManager->GetVolume(planeVolume);
+  //Finaly add the sensitive area to the plane
+  topplane->AddNode(plane, 1);
+}
+```
+
+## XXX
+
+```C++
+std::string FEI4FourChip::getPixName(int x, int y)
+{
+  char buffer [100];
+  int doublechip = 1;
+  //If y index is larger than 335 then we are on double chip two (the upper one)
+  if(y > 335)
+  {
+    doublechip = 2;
+    y -= 336;
+  }
+  if (x < 79 )
+  {
+    //in normalRegion_1
+    snprintf( buffer, 100, "/sensarea_fei4four_1/fei4double_%d/fei4normreg_1/col_%d/pixel_%d", doublechip, x+1, y+1);
+  }
+  else if ( x == 79 )
+  {
+    //in centreRegion_1, col_1
+    snprintf( buffer, 100, "/sensarea_fei4four_1/fei4double_%d/fei4centreg_1/col_1/pixel_%d", doublechip, y+1);
+  }
+  else if( x == 80 )
+  {
+    //in centreRegion_1, col_2
+    snprintf( buffer, 100, "/sensarea_fei4four_1/fei4double_%d/fei4centreg_1/col_2/pixel_%d", doublechip, y+1);
+  }
+  else
+  {
+    //in normalRegion_2
+    snprintf( buffer, 100, "/sensarea_fei4four_1/fei4double_%d/fei4normreg_2/col_%d/pixel_%d", doublechip, x-80, y+1);
+  }
+  //Return the full path
+  return std::string( buffer ); 
+}
+```
