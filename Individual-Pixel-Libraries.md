@@ -38,7 +38,7 @@ matSi = new TGeoMaterial( "Si", 28.0855 , 14.0, 2.33, _radLength, 45.753206 );
 Si = new TGeoMedium("FEI4Silicon",1, matSi);
 ```
 
-In the next step, we will create all the necessary volumes, namely the one respresenting the entire sensor, one for a double chip and the normal as well as prolonged pixel areas.
+In the next step, we will create all the necessary volumes, namely the one respresenting the entire sensor, one for a double chip and the normal as well as prolonged (centre) pixel areas.
 
 ```C++
 /* Make a box for the sensitive area
