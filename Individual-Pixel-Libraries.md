@@ -27,3 +27,28 @@ The layout of the ATLAS four chip modules are depicted in the picture below. It 
 ![](http://i.imgur.com/emQbdQr.jpg)
 
 Such a sketch should motivate how you build up the hierachic relationship of your sensor. There is no unique way to do so, and usually there is more than one possibility. In our case we will create a volume to hold two double chips, each will consist of two volumes representing the 79x336 "normal" pixels and one volume of two prolonged pixel columns. As these volumes have to be placed within each other, one needs to determine (and indicate) the translations required for the placement.
+
+### The Code
+
+We initially create the TGeoMaterial and subsequently the TGeoMedium. Despite instantiating these objects on the heap, ROOT will take ownership if they are used and clean them up.
+
+```C++
+//Create the material for the sensor
+matSi = new TGeoMaterial( "Si", 28.0855 , 14.0, 2.33, _radLength, 45.753206 );
+Si = new TGeoMedium("FEI4Silicon",1, matSi);
+```
+
+In the next step, we will create all the necessary volumes, namely the one respresenting the entire sensor, one for a double chip and the normal as well as prolonged pixel areas.
+
+```C++
+/* Make a box for the sensitive area
+MakeBox takes the half of size in mm as arguments */
+plane = _tGeoManager->MakeBox( "sensarea_fei4four", Si, 20.2, 17.59, 0.0125 );
+
+//Create volumes for the double chipe
+TGeoVolume* doublechip = _tGeoManager->MakeBox("fei4double",Si, 20.2, 8.4, 0.0125);
+
+//Create volumes for the different regions
+TGeoVolume* normalRegion = _tGeoManager->MakeBox("fei4normreg",Si, 9.875, 8.4, 0.0125);
+TGeoVolume* centreRegion = _tGeoManager->MakeBox("fei4centreg",Si, 0.45, 8.4, 0.0125);
+```
