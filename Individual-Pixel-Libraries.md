@@ -72,3 +72,11 @@ doublechip->AddNode(normalRegion, 1,  new TGeoTranslation(-10.325,0,0));
 doublechip->AddNode(centreRegion, 1);
 doublechip->AddNode(normalRegion, 2,  new TGeoTranslation(10.325,0,0));
 ```
+
+Finally we place two double chips (translated in y-direction) to create our four chip module.
+
+```C++
+//Place two double chips for a four chip module
+plane->AddNode(doublechip, 1, new TGeoTranslation(0,-9.19,0));
+plane->AddNode(doublechip, 2, new TGeoTranslation(0,9.19,0));
+```
