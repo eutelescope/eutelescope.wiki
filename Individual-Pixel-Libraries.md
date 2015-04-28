@@ -3,10 +3,13 @@ This tutorial explains how you implement your own pixel geometry description in 
 To understand how a pixel layout it is crucial to understand ROOT's geometry library TGeo. Here we try to summarise it briefly, a very detailed introduction is given in Chapter 18[ [pdf]](ftp://root.cern.ch/root/doc/18Geometry.pdf) of the ROOT manual.
 
 ## TGeo
+### Mediums and Metarials
 Any volume in TGeo needs to have a [TGeoMedium](https://root.cern.ch/root/html/TGeoMedium.html) associated to it, a TGeoMedium requires a [TGeoMaterial](https://root.cern.ch/root/html/TGeoMaterial.html).
+### Placement
 In TGeo we will place [TGeoVolume](https://root.cern.ch/root/html/TGeoVolume.html)s which correspond to unpositioned volume objects. A very important feature is that we can place volumes within volumes to create a hierachic structure. Such placed volumes are called [TGeoNode](https://root.cern.ch/root/html/TGeoNode.html)s.
-We place them by calling [TGeoVolume:AddNode](https://root.cern.ch/root/html/TGeoVolume.html#TGeoVolume:AddNode). To create repeating structures it common to use [TGeoVolume:Divide](https://root.cern.ch/root/html/TGeoVolume.html#TGeoVolume:Divide), c.f. the documentation for the specific type annotation. If you want to subdivide the already divided volumes, you can repeatedly call TGeoVolume:Divide:
-
+We place them by calling [TGeoVolume:AddNode](https://root.cern.ch/root/html/TGeoVolume.html#TGeoVolume:AddNode). 
+### Volume Division
+To create repeating structures it common to use [TGeoVolume:Divide](https://root.cern.ch/root/html/TGeoVolume.html#TGeoVolume:Divide), _c.f._ the documentation for the specific type annotation. If you want to subdivide the already divided volumes, you can repeatedly call TGeoVolume:Divide:
 ```C++
 TGeoVolume* PixelVolume = _tGeoManager->MakeBox("region1",Si , 10, 9, 0.0125);
 //Divide the PixelVolume to create pixels
@@ -15,5 +18,6 @@ Columns->Divide("row", 2 , 336, 0 , 1, 0, "N");
 ```
 
 Above code will divide the 20x18 mm^2 area into 80 columns and them subsequently into 336 rows. If placed, the path to the corresponding nodes will be `region1_1\col_[1,80]\row_[1,336]` (note that TGeo starts to count at 1). If the `PixelVolume` is placed multiple times, `region1_1` will become `region1_X` where X is incremented for each placement.
+
 
 ![](http://i.imgur.com/emQbdQr.jpg)
