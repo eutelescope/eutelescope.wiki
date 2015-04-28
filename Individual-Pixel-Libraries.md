@@ -14,4 +14,4 @@ TGeoVolume* Columns =  PixelVolume->Divide("col", 1 , 80, 0 , 1, 0, "N");
 Columns->Divide("row", 2 , 336, 0 , 1, 0, "N");
 ```
 
-Above code will divide the `20x18` area into 80 columns and them subsequently into 336 rows.
+Above code will divide the 20x18 mm^2 area into 80 columns and them subsequently into 336 rows.
