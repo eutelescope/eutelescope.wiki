@@ -4,6 +4,15 @@ To understand how a pixel layout it is crucial to understand ROOT's geometry lib
 
 ## EUTelGenericPixGeoDescr
 [EUTelGenericPixGeoDescr](https://github.com/eutelescope/eutelescope/blob/master/include/EUTelGenericPixGeoDescr.h) is the abstract base class for your geometry implementation. In its constructor you have to pass the physical size of the active volume, the pixel count in rows and columns as well as the radiation length.
+You have to implement the following two three functions:
+
+```C++ 
+void createRootDescr(char const *)
+std::string getPixName(int, int)
+std::pair<int, int> getPixIndex(char const *)
+```
+
+The first one will load the TGeo representation of your pixel layout into the telescope geometry. The secod one will translate a pixel index tuple (_i.e._ x and y index) into the corresponding placed volume (a so called node) and the third is the inverse map of the second one. **The third function is intended to provide analysis features, it currently is not used and thus often not correctly implemented.**
 
 
 ## TGeo
