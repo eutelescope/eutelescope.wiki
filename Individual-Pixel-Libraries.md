@@ -109,7 +109,7 @@ void  FEI4FourChip::createRootDescr(char const * planeVolume)
 }
 ```
 
-## XXX
+## Implementing `std::pair<int, int> getPixIndex(char const *)`
 
 ```C++
 std::string FEI4FourChip::getPixName(int x, int y)
