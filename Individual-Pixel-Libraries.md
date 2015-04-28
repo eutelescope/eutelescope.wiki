@@ -2,6 +2,10 @@
 This tutorial explains how you implement your own pixel geometry description in EUTelescope. It will guide you step by step through an example based on an ATLAS four chip pixel layout.
 To understand how a pixel layout it is crucial to understand ROOT's geometry library TGeo. Here we try to summarise it briefly, a very detailed introduction is given in Chapter 18[ [pdf]](ftp://root.cern.ch/root/doc/18Geometry.pdf) of the ROOT manual.
 
+## EUTelGenericPixGeoDescr
+[EUTelGenericPixGeoDescr](https://github.com/eutelescope/eutelescope/blob/master/include/EUTelGenericPixGeoDescr.h) is the abstract base class for your geometry implementation. In its constructor you have to pass the physical size of the active volume, the pixel count in rows and columns as well as the radiation length.
+
+
 ## TGeo
 ### Mediums and Metarials
 Any volume in TGeo needs to have a [TGeoMedium](https://root.cern.ch/root/html/TGeoMedium.html) associated to it, a TGeoMedium requires a [TGeoMaterial](https://root.cern.ch/root/html/TGeoMaterial.html).
