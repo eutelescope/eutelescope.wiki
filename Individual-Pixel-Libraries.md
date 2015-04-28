@@ -41,7 +41,9 @@ The layout of the ATLAS four chip modules are depicted in the picture below. It 
 
 Such a sketch should motivate how you build up the hierachic relationship of your sensor. There is no unique way to do so, and usually there is more than one possibility. In our case we will create a volume to hold two double chips, each will consist of two volumes representing the 79x336 "normal" pixels and one volume of two prolonged pixel columns. As these volumes have to be placed within each other, one needs to determine (and indicate) the translations required for the placement.
 
-### The Code
+### Creating the TGeo Volume
+
+We need to implement the three (or two) functions as directed by the EUTelGenericPixGeoDescr. We create a TGeoVolume member variable holding our pixel layout in our constructor. Thus, when implementing `void createRootDescr(char const *)` we will merely need to obtain the correct volume to place it in it.
 
 We initially create the TGeoMaterial and subsequently the TGeoMedium. Despite instantiating these objects on the heap, ROOT will take ownership if they are used and clean them up.
 
