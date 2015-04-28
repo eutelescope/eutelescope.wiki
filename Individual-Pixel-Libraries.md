@@ -96,7 +96,7 @@ plane->AddNode(doublechip, 1, new TGeoTranslation(0,-9.19,0));
 plane->AddNode(doublechip, 2, new TGeoTranslation(0,9.19,0));
 ```
 
-## Implementing createRootDescr
+## Implementing `void createRootDescr(char const *)`
 
 Using `_tGeoManager->GetVolume(planeVolume)` we obtain the correct volume in which our pixel layout has to be inserted. 
 ```C++
@@ -110,6 +110,8 @@ void  FEI4FourChip::createRootDescr(char const * planeVolume)
 ```
 
 ## Implementing `std::pair<int, int> getPixIndex(char const *)`
+
+If we now want to obtain our TGeoNode representing a given (by x,y index) pixel, one needs to understand the hierachic and somewhat file system like structure of such nodes. We basically have to determine in which volumes (all of them) our pixel is located. In the given case, the upper most node is always `sensarea_fei4four_1` as this is the plane we created to hold the entire sensor. In the next step we have to decide if we are in the top or bottom double chip, _i.e._ in `fei4double_1` or `fei4double_2`. Subsequently we are either in `fei4normreg_1`, `fei4normreg_2` or `fei4centreg_1` and following this idea we ultimately end up in the node representing a pixel. Note that not every pixel needs to have the same "depth", if we'd only have one prolonged pixel in the centre, we would have only divided this volume once and thus be "missing" an additional step downwards. This does not pose a problem. Furthermore, remember that TGeo starts to count at 1, pixel indices in EUTelescope usually start at 0.
 
 ```C++
 std::string FEI4FourChip::getPixName(int x, int y)
