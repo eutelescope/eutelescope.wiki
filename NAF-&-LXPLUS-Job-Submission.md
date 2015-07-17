@@ -7,7 +7,7 @@ To run a job on the NAF, log into your favourite NAF job submission machine, pre
 ```
 jobsub <other options> --naf qsubparameters.dat <step> <runs>
 ```
-where the `qsubparameters.dat` is your NAF job configuration file. A sample file with explanations for all settings that might be relevant for your testbeam analysis can be found in the directory `jobsub/examples/naf-submission`. Obviously you can just copy that file anywhere and adjust it to your needs (more RAM, mroe CPU time, other node architecture...)
+where the `qsubparameters.dat` is your NAF job configuration file. A sample file with explanations for all settings that might be relevant for your testbeam analysis can be found in the directory `jobsub/examples/naf-submission`. Obviously you can just copy that file anywhere and adjust it to your needs (more RAM, more CPU time, other node architecture...)
 
 The `subdir` option
 ----
