@@ -24,6 +24,7 @@ LXPLUS submission
 ---
 In principle the two functions are very similar, just the tool is different (SGE qsub vs IBM bsub) and thus the parameters to be supplied. Also how things are executed changes a little. An exemple parameter file is located at `jobsub/examples/lxplus-submission/bsubparameters.cfg`.
 
+
 Have fun batch-processing your data!
 Bugs and problems with jobsub to me (Simon), bugs and problem swith NAF to the NAF support.
 
