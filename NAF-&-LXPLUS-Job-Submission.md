@@ -22,7 +22,7 @@ Both new options are also documented in the jobsub help text.
 
 LXPLUS submission
 ---
-In principle the two functions are very similar, just the tool is different (SGE qsub vs IBM bsub) and thus the parameters to be supplied. Also how things are executed changes a little. An exemple parameter file is located at `jobsub/examples/lxplus-submission/bsubparameters.cfg`.
+In principle the two functions are very similar, just the tool is different (SGE qsub vs IBM bsub) and thus the parameters to be supplied. Also how things are executed changes a little. An example parameter file is located at `jobsub/examples/lxplus-submission/bsubparameters.cfg`.
 
 
 Have fun batch-processing your data!
