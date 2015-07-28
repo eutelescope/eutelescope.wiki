@@ -28,4 +28,4 @@ As for classes, we recommend following Stroustrup's advice:
 (These examples were kindly taken from [Wikipedia](https://en.wikipedia.org/wiki/Indent_style).)
 
 Use spaces after commas and semicolons, i.e.:
-`for(size_t i=0; i < 100; i++)` or `myFunction(var1, var2)` but not in front of them.
+`for(size_t i=0; i < 100; i++)` or `myFunction(var1, var2)`, but not in front of them.
