@@ -1,4 +1,4 @@
-# Intendation, Brackets, Spaces and Newlines
+# Indentation, Brackets, Spaces and Newlines
 We strongly encourage you to stick to the K&R style, in particular the 1TBS:
 
 ```C++
@@ -34,7 +34,7 @@ As for classes, we recommend following Stroustrup's advice:
         int sz;                 // the number of elements
     };
 ```
-Notice that the access modifiers (_public, private, protected_) are not intended.
+Notice that the access modifiers (_public, private, protected_) are not indented.
 
 
 Use spaces after commas and semicolons, i.e.:
