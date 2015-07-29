@@ -56,7 +56,7 @@ You may use a _using-declaration_ anywhere in a .cxx file, and in functions, met
 using ::foo::bar;
 ```
 # File extensions
-C++ files should end with .cxx and headers with .h
+C++ files should end with **.cxx** and headers with **.h**
 
 # Comments
 Note that you should _never_ describe the code itself. Assume that the person reading the code knows C++ better than you do, even though he or she does not know what you are trying to do:
