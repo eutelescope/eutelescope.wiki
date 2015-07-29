@@ -48,5 +48,5 @@ Note that you should _never_ describe the code itself. Assume that the person re
 ... // Geez. What a useless comment.
 ```
 
-
+# Sources
 Many of those examples were kindly taken from [Wikipedia](https://en.wikipedia.org/wiki/Indent_style), others from the [Google C++ Style Guide](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html).
