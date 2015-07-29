@@ -40,9 +40,16 @@ Notice that the access modifiers (_public, private, protected_) are not intended
 Use spaces after commas and semicolons, i.e.:
 `for(size_t i=0; i < 100; i++)` or `myFunction(var1, var2)`, but not in front of them.
 
+# Namespaces
+Do not declare anything in namespace std, not even forward declarations of standard library classes.
+You may not use a _using-directive_ to make all names from a namespace available:
+```C++
+// Forbidden -- This pollutes the namespace. 
+using namespace foo;
+```
 # Comments
 Note that you should _never_ describe the code itself. Assume that the person reading the code knows C++ better than you do, even though he or she does not know what you are trying to do:
-```
+```C++
 // Now go through the b array and make sure that if i occurs, 
 // the next element is i+1. 
 ... // Geez. What a useless comment.
