@@ -14,7 +14,7 @@ We strongly encourage you to stick to the K&R style, in particular the 1TBS:
 The _cuddled else_ `} else {` also applies for **else if** and **catch**. Do not use it for subsequent conditional statements which do not belong together, i.e. **don't do**:
 
 ```C++
-//Dont!
+//Don't!
     if(x < 5) {
         std::cout << "x is small" << std::endl;
     } if(y < 5) {
