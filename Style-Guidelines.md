@@ -49,7 +49,7 @@ You **should not** use a _using-directive_ to make all names from a namespace av
 using namespace foo;
 ```
 
-You may use a using-declaration anywhere in a .cc file, and in functions, methods or classes in .h files.
+You may use a _using-declaration_ anywhere in a .cc file, and in functions, methods or classes in .h files.
 ```C++
 // OK in .cc files.
 // Must be in a function, method or class in .h files.
