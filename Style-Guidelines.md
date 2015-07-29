@@ -43,7 +43,7 @@ Use spaces after commas and semicolons, i.e.:
 # Namespaces
 Do not declare anything in namespace `std`, not even forward declarations of standard library classes.
 
-You **should not** use a _using-directive_ to make all names from a namespace available:
+You **should not** use a _using-directive_ to make all names from a namespace available in a .cc file, you **must not** do it in a .h file:
 ```C++
 // Forbidden -- This pollutes the namespace. 
 using namespace foo;
