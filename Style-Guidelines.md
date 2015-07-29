@@ -33,7 +33,7 @@ As for classes, we recommend following Stroustrup's advice:
         int sz;                 // the number of elements
     };
 ```
-Notice that the access modifiers are not intended.
+Notice that the access modifiers (_public, private, protected_) are not intended.
 
 (Some of those examples were kindly taken from [Wikipedia](https://en.wikipedia.org/wiki/Indent_style).)
 
