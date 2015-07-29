@@ -33,7 +33,9 @@ As for classes, we recommend following Stroustrup's advice:
         int sz;                 // the number of elements
     };
 ```
-(These examples were kindly taken from [Wikipedia](https://en.wikipedia.org/wiki/Indent_style).)
+Notice that the access modifiers are not intended.
+
+(Some of those examples were kindly taken from [Wikipedia](https://en.wikipedia.org/wiki/Indent_style).)
 
 Use spaces after commas and semicolons, i.e.:
 `for(size_t i=0; i < 100; i++)` or `myFunction(var1, var2)`, but not in front of them.
