@@ -41,13 +41,21 @@ Use spaces after commas and semicolons, i.e.:
 `for(size_t i=0; i < 100; i++)` or `myFunction(var1, var2)`, but not in front of them.
 
 # Namespaces
-Do not declare anything in namespace std, not even forward declarations of standard library classes.
+Do not declare anything in namespace `std`, not even forward declarations of standard library classes.
 
 You **should not** use a _using-directive_ to make all names from a namespace available:
 ```C++
 // Forbidden -- This pollutes the namespace. 
 using namespace foo;
 ```
+
+You may use a using-declaration anywhere in a .cc file, and in functions, methods or classes in .h files.
+```C++
+// OK in .cc files.
+// Must be in a function, method or class in .h files.
+using ::foo::bar;
+```
+
 # Comments
 Note that you should _never_ describe the code itself. Assume that the person reading the code knows C++ better than you do, even though he or she does not know what you are trying to do:
 ```C++
