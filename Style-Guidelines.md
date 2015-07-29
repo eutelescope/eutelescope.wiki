@@ -2,7 +2,7 @@ We strongly encourage you to stick to the K&R style, in particular the 1TBS:
 
 ```C++
 //...
-    if (x < 0) {
+    if(x < 0) {
         puts("Negative");
         negative(x);
     } else {
@@ -10,7 +10,15 @@ We strongly encourage you to stick to the K&R style, in particular the 1TBS:
         nonnegative(x);
     }
 ```
-The _cuddled else_ also applies for **else if** and **catch**.
+The _cuddled else_ `} else {` also applies for **else if** and **catch**. Do not use it for subsequent conditional statements which do not belong together, i.e. don't do:
+
+```
+    if(x < 5) {
+        std::cout << "x is small" << std::endl;
+    } if(y < 5) {
+        std::cout << "y is small" << std::endl;
+    }
+```
 
 As for classes, we recommend following Stroustrup's advice:
 
