@@ -43,18 +43,20 @@ Use spaces after commas and semicolons, i.e.:
 # Namespaces
 Do not declare anything in namespace `std`, not even forward declarations of standard library classes.
 
-You **should not** use a _using-directive_ to make all names from a namespace available in a .cc file, you **must not** do it in a .h file:
+You **should not** use a _using-directive_ to make all names from a namespace available in a .cxx file, you **must not** do it in a .h file:
 ```C++
 // Forbidden -- This pollutes the namespace. 
 using namespace foo;
 ```
 
-You may use a _using-declaration_ anywhere in a .cc file, and in functions, methods or classes in .h files.
+You may use a _using-declaration_ anywhere in a .cxx file, and in functions, methods or classes in .h files.
 ```C++
 // OK in .cc files.
 // Must be in a function, method or class in .h files.
 using ::foo::bar;
 ```
+# File extensions
+C++ files should end with .cxx and headers with .h
 
 # Comments
 Note that you should _never_ describe the code itself. Assume that the person reading the code knows C++ better than you do, even though he or she does not know what you are trying to do:
