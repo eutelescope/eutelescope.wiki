@@ -1,3 +1,4 @@
+# Intendation, Brackets, Spaces and Newlines
 We strongly encourage you to stick to the K&R style, in particular the 1TBS:
 
 ```C++
@@ -35,7 +36,17 @@ As for classes, we recommend following Stroustrup's advice:
 ```
 Notice that the access modifiers (_public, private, protected_) are not intended.
 
-(Some of those examples were kindly taken from [Wikipedia](https://en.wikipedia.org/wiki/Indent_style).)
 
 Use spaces after commas and semicolons, i.e.:
 `for(size_t i=0; i < 100; i++)` or `myFunction(var1, var2)`, but not in front of them.
+
+# Comments
+Note that you should _never_ describe the code itself. Assume that the person reading the code knows C++ better than you do, even though he or she does not know what you are trying to do:
+```
+// Now go through the b array and make sure that if i occurs, 
+// the next element is i+1. 
+... // Geez. What a useless comment.
+```
+
+
+Many of those examples were kindly taken from [Wikipedia](https://en.wikipedia.org/wiki/Indent_style), others from the [Google C++ Style Guide](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html).
