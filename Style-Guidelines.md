@@ -74,7 +74,7 @@ float f = (float) mInt;
 // Do 
 float f = static_cast<float>(mInt);
 ```
-C++ style casts have several benefits: they are checked at compile time and more clearly show the intent of the programmer. Also it is easier to search for them.
+C++ style casts have several benefits: they are checked at compile time and more clearly show the intent of the programmer. It is also easier to search for them.
 
 # Sources
 Many of those examples were kindly taken from [Wikipedia](https://en.wikipedia.org/wiki/Indent_style), others from the [Google C++ Style Guide](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html).
