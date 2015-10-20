@@ -73,7 +73,6 @@ Do not use C-style casts, use C++ ones
 float f = (float) mInt;
 // Do 
 float f = static_cast<float>(mInt);
-... // Geez. What a useless comment.
 ```
 C++ style casts have several benefits: they are checked at compile time and more clearly show the intent of the programmer. Also it is easier to search for them.
 
