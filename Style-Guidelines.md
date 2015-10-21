@@ -77,7 +77,7 @@ float f = static_cast<float>(mInt);
 C++ style casts have several benefits: they are checked at compile time and more clearly show the intent of the programmer. It is also easier to search for them.
 
 # Arrays
-Don't use raw C style arrays. You probably want to go with a STL container, in most cases `std::vector<T>`. If you're interfacing old libraries (e.g. ROOT) and need to use arrays, use `std::array<T,size>`, `std::array<T>::data()` allows to expose the underlying array.
+Don't use raw C style arrays. You probably want to go with a STL container, in most cases `std::vector<T>`. If you're interfacing old libraries (e.g. ROOT) and need to use arrays, use `std::array<T,size>`, `std::array<...>::data()` allows to expose the underlying array.
 
 # Sources
 Many of those examples were kindly taken from [Wikipedia](https://en.wikipedia.org/wiki/Indent_style), others from the [Google C++ Style Guide](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html).
