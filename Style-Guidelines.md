@@ -90,11 +90,14 @@ Range-based loops are awesome. Use them.
 
 ```C++
 auto myList = get_list();
-for(auto entry: myList) {
+for(auto item: myList) {
    use(item):
 }
 ```
 Keep in mind that the above example well create a copy of the objects in your vector. If you don't want or need this use a reference instead: `auto&`. If the object is not modified, don't forget the `const`.
+* `auto x` for copies
+* `auto& x` for original items with modification
+* `auto const & x` original items w/o modification
 
 # Indentation, Brackets, Spaces and Newlines
 We strongly encourage you to stick to the K&R style, in particular the 1TBS:
