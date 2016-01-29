@@ -20,7 +20,7 @@ void reseat(unique_ptr<widget>&); //will or might reseat ptr
 void dont(const unique_ptr<widget>&); //why would you want this?
 ```
 
-Pass a unique_ptr by value if want to transfer ownership to the called function, this is a so-called sink. If a function will or might change to where a unique_ptr points to, pass it by reference. You will never want to pass a const reference of a unique_pt. If you pass a const reference you will not participate in the ownership, therefore use raw pointers or references.
+Pass a `unique_ptr` by value if want to transfer ownership to the called function, this is a so-called sink. If a function will or might change to where a `unique_ptr` points to, pass it by reference. You will never want to pass a const reference of a `unique_pt`. If you pass a const reference you will not participate in the ownership, therefore use raw pointers or references.
 
 ### Use non owning pointers and references
 
