@@ -44,7 +44,7 @@ auto u = make_unique<widget>():
 f(u.get()); //or f(*u);
 ```
 ## Use auto
-`auto` can do two things: it can track a type and it can stick to a type. There are several reasons to use `auto`: it will always use the correct type. Remember the times you got a compilation error because you used an `iterator` instead of a `const_iterator`? Good news - those times are over. Tracking a type will also ensure correctness when maintaining code. Think of a case where you change `int i = anotherInt*42` to `int i = anotherInt*42.0`. The updated code will still compile, but you probably didn't want the silent narrowing. The same goes with silent conversions. Or think of the case where you change a map to an unordered_map, you can call (e.g.) begin() on both of them, but the return type is different. Last and also least, auto usually is less typing (think of all your fancy templated class iterators). 
+`auto` can do two things: it can track a type and it can stick to a type. There are several reasons to use `auto`: it will always use the correct type. Remember the times you got a compilation error because you used an `iterator` instead of a `const_iterator`? Good news - those times are over. Tracking a type will also ensure correctness when maintaining code. Think of a case where you change `int i = anotherInt*42` to `int i = anotherInt*42.0`. The updated code will still compile, but you probably didn't want the silent narrowing. The same goes with silent conversions. Or think of the case where you change a `map` to an `unordered_map`, you can call (e.g.) begin() on both of them, but the return type is different. Last and also least, auto usually is less typing (think of all your fancy templated class iterators). 
 
 Using auto doesn't change how C++ is typed - it still is a statically typed language. At compile-time all the types are known. Simply put, your compiler is smart enough to deduct the type.
 
@@ -79,6 +79,14 @@ f(0); //will call #2
 f(NULL); //will call #2
 f(nullptr); //will call #1
 ```
+## const-correctness: make use of the `const` keyword
+Const-correctness is a concept which is usually confusing at first. It's basically there to save yourself from your own stupidity as well as the one of you co-developers or library users. Very simply put, if you'd remove all the `const` from your code, it would still work and do the same (to be fair, you need the change your `const_iterators` and stuff like that).
+
+Using `const` is like stating your intentions to the compiler as well as to other developers. If you pass something via a const reference, you say "I want you to use this object, but you may not change it!". Very simply put, you should opt for as many `const` as possible, unless you want to change the object - but this should be determined after design before implementation.
+
+## Use range-based loops
+
+
 
 # Indentation, Brackets, Spaces and Newlines
 We strongly encourage you to stick to the K&R style, in particular the 1TBS:
