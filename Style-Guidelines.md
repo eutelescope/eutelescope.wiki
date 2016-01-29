@@ -36,10 +36,12 @@ void f(widget* w){  //if optional
 }
 
 ```
-To pass a unique_ptr to such a fuction, you dereference it (on a shared_ptr you call get()):
+To pass a smart pointer to such a fuction, you simply call get() on it (or dereference it):
+```C++
+auto w = make_unique<widget>():
+f(u.get()); //or f(*u);
 ```
-gfgdf
-```
+# Use auto
 
 
 # Indentation, Brackets, Spaces and Newlines
