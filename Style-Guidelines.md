@@ -1,6 +1,6 @@
 # About this guide
 
-This an attempt to write a guide which shoul help you develop good quality code. Instead of only telling you what to _not_ do, I will try to give you a collection of simple rules which you should try to stick to to improve your code. However, having some standardisation across our codebase is a necessity, so there will be some _old-school_ guidelines as well.
+This an attempt to write a guide which should help you develop good quality code. Instead of only telling you what _not_ to do, I will try to give you a collection of simple rules which you should try to stick to to improve your code. However, having some standardisation across our codebase is a necessity, so there will be some _old-school_ guidelines as well.
 
 # What you should do
 
@@ -13,7 +13,7 @@ Whenever you create an object and want to manage ownership, use a smart pointer.
 Thus, a factory should always return a `unique_ptr` (or `shared_ptr` when needed). Make use of `make_unique` (or `make_shared`), this means if you type `new` (and also `delete`) somewhere, you're probably doing it wrong.
 
 ### Passing Smart Pointers
-Passing a smart pointer means you're participating in it's ownership - this is the only case when you want to do this. An example is the factore which should return a `unique_ptr` (`smart_ptr` when needed):
+Passing a smart pointer means you're participating in it's ownership - this is the only case when you want to do this. An example is the factory which should return a `unique_ptr` (`smart_ptr` when needed):
 
 ```C++
 unique_ptr<widget> factory();  //produce widget
@@ -22,7 +22,7 @@ void reseat(unique_ptr<widget>&); //will or might reseat ptr
 void dont(const unique_ptr<widget>&); //why would you want this?
 ```
 
-Pass a `unique_ptr` by value if want to transfer ownership to the called function, this is a so-called sink. If a function will or might change to where a `unique_ptr` points to, pass it by reference. You will never want to pass a const reference of a `unique_pt`. If you pass a const reference you will not participate in the ownership, therefore use raw pointers or references.
+Pass a `unique_ptr` by value if want to transfer ownership to the called function, this is a so-called sink. If a function will or might change to where a `unique_ptr` points to, pass it by reference. You will never want to pass a const reference of a `unique_pty`. If you pass a const reference you will not participate in the ownership, therefore use raw pointers or references.
 
 ### Use non owning pointers and references
 
