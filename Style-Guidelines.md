@@ -1,3 +1,43 @@
+# What you __should__ do:
+
+## Use owning smart pointers, use non-owning raw pointers and references
+### Use owning smart pointers 
+Whenever you create an object and want to manage ownership, use a smart pointer. By default this should be unique_ptr. If it's obvious that ownership will be shared use shared_ptr, when in doubt use unique_ptr and move it to a shared_ptr when needed. The reason for this is that the reference count overhead is not present in unique_ptr and moving it to a shared_ptr when needed is typically much more efficient.
+
+Thus, a factory should always return a unique_ptr (or shared_ptr when needed). Make use of make_unique (or make_shared), this means if you type `new` (and also `delete`) somewhere, you're probably doing it wrong.
+
+### Passing Smart Pointers
+Passing a smart pointer means you're participating in it's ownership - this is the only case when you want to do this. An example is the factore which should return a unique_ptr (smart_ptr when needed):
+
+```C++
+unique_ptr<widget> factory();  //produce widget
+void sink(unique_ptr<widget>);  //consumes widget
+void reseat(unique_ptr<widget>&); //will or might reseat ptr
+void dont(const unique_ptr<widget>&); //why would you want this?
+```
+
+Pass a unique_ptr by value if want to transfer ownership to the called function, this is a so-called sink. If a function will or might change to where a unique_ptr points to, pass it by reference. You will never want to pass a const reference of a unique_pt. If you pass a const reference you will not participate in the ownership, therefore use raw pointers or references.
+
+### Use non owning pointers and references
+
+Here you can stick to what you've been doing all the time already:
+
+```C++
+void f(widget& w){  //if required
+  use(w);
+}
+
+void f(widget* w){  //if optional
+  if(w) use(w);
+}
+
+```
+To pass a unique_ptr to such a fuction, you dereference it (on a shared_ptr you call get()):
+```
+gfgdf
+```
+
+
 # Indentation, Brackets, Spaces and Newlines
 We strongly encourage you to stick to the K&R style, in particular the 1TBS:
 
