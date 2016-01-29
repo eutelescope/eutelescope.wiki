@@ -1,4 +1,8 @@
-# What you __should__ do:
+# About this guide
+
+This an attempt to write a guide which shoul help you develop good quality code. Instead of only telling you what to _not_ do, I will try to give you a collection of simple rules which you should try to stick to to improve your code.
+
+# What you should do
 
 ## Use owning smart pointers, use non-owning raw pointers and references
 ### Use owning smart pointers 
