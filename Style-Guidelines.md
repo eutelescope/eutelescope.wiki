@@ -42,6 +42,23 @@ auto u = make_unique<widget>():
 f(u.get()); //or f(*u);
 ```
 # Use auto
+`auto` can do two things: it can track a type and it can stick to a type. There are several reasons to use `auto`: it will always use the correct type. Remember the times you got a compilation error because you used an `iterator` instead of a `const_iterator`? Good news - those times are over. Tracking a type will also ensure correctness when maintaining code. Think of a case where you change `int i = anotherInt*42` to `int i = anotherInt*42.0`. The updated code will still compile, but you probably didn't want the silent narrowing. The same goes with silent conversions. Or think of the case where you change a map to an unordered_map, you can call (e.g.) begin() on both of them, but the return type is different. Last and also least, auto usually is less typing (think of all your fancy templated class iterators). 
+
+Using auto doesn't change how C++ is typed - it still is a statically typed language. At compile-time all the types are known. Simply put, your compiler is smart enough to deduct the type.
+
+## Left-to-right auto style
+
+Below is a table on how to use auto, you'll see the similarity at first glance:
+```C++
+//deduce type
+auto s = "Hello";
+auto w = get_widget();
+//commit to stick
+auto e = employee{empid};
+auto w = widget{12,34};
+//heap allocation
+auto w = make_unique<widget>();
+```
 
 
 # Indentation, Brackets, Spaces and Newlines
