@@ -41,12 +41,12 @@ To pass a smart pointer to such a fuction, you simply call get() on it (or deref
 auto u = make_unique<widget>():
 f(u.get()); //or f(*u);
 ```
-# Use auto
+## Use auto
 `auto` can do two things: it can track a type and it can stick to a type. There are several reasons to use `auto`: it will always use the correct type. Remember the times you got a compilation error because you used an `iterator` instead of a `const_iterator`? Good news - those times are over. Tracking a type will also ensure correctness when maintaining code. Think of a case where you change `int i = anotherInt*42` to `int i = anotherInt*42.0`. The updated code will still compile, but you probably didn't want the silent narrowing. The same goes with silent conversions. Or think of the case where you change a map to an unordered_map, you can call (e.g.) begin() on both of them, but the return type is different. Last and also least, auto usually is less typing (think of all your fancy templated class iterators). 
 
 Using auto doesn't change how C++ is typed - it still is a statically typed language. At compile-time all the types are known. Simply put, your compiler is smart enough to deduct the type.
 
-## Left-to-right auto style
+### Left-to-right auto style
 
 Below is a table on how to use auto, you'll see the similarity at first glance:
 ```C++
@@ -65,6 +65,18 @@ A special case is `base* bp = new derived();` there are several ways to solve th
 auto bp = unique_ptr<base>{ make_unique<derived>() };
 ```
 See the similarith? Smart, huh? 
+
+## Use the `nullptr` keyword
+There is a pointer literal for a null-pointer. Use it. Don't use the value `0` or the `NULL` macro. The reasons might not be so obvious, maybe following lines clarify why `nullptr` is better:
+
+```C++
+void f(char const *ptr); //#1
+void f(int v); //#2
+
+f(0); //will call #2
+f(NULL); //will call #2
+f(nullptr); //will call #1
+```
 
 # Indentation, Brackets, Spaces and Newlines
 We strongly encourage you to stick to the K&R style, in particular the 1TBS:
