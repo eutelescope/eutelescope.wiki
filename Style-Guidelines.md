@@ -94,7 +94,7 @@ for(auto item: myList) {
    use(item):
 }
 ```
-Keep in mind that the above example well create a copy of the objects in your vector. If you don't want or need this use a reference instead: `auto&`. If the object is not modified, don't forget the `const`.
+Keep in mind that the above example well create a copy of the objects in your vector. If you don't want or need this use a reference instead: `auto&`. If the object is not modified, don't forget the `const`:
 * `auto x` for copies
 * `auto& x` for original items with modification
 * `auto const & x` original items w/o modification
