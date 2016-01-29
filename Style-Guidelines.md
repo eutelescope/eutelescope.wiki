@@ -84,6 +84,8 @@ Const-correctness is a concept which is usually confusing at first. It's basical
 
 Using `const` is like stating your intentions to the compiler as well as to other developers. If you pass something via a const reference, you say "I want you to use this object, but you may not change it!". Very simply put, you should opt for as many `const` as possible, unless you want to change the (state of an) object.
 
+A function which takes a non-const reference has the intention of modifying the referenced variable. If the function doesn't want to do this, this is a design flaw. Introduce const-correctness as early as possible. See: [IsoCPP Link](https://isocpp.org/wiki/faq/const-correctness) for more info.
+
 ## Use range-based loops
 
 Range-based loops are awesome. Use them. 
