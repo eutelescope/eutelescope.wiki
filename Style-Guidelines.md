@@ -38,7 +38,7 @@ void f(widget* w){  //if optional
 ```
 To pass a smart pointer to such a fuction, you simply call get() on it (or dereference it):
 ```C++
-auto w = make_unique<widget>():
+auto u = make_unique<widget>():
 f(u.get()); //or f(*u);
 ```
 # Use auto
