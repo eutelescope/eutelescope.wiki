@@ -40,7 +40,7 @@ void f(widget* w){  //if optional
 ```
 To pass a smart pointer to such a fuction, you simply call get() on it (or dereference it):
 ```C++
-auto u = make_unique<widget>():
+auto u = make_unique<widget>();
 f(u.get()); //or f(*u);
 ```
 ## Use auto
@@ -91,7 +91,7 @@ Range-based loops are awesome. Use them.
 ```C++
 auto myList = get_list();
 for(auto item: myList) {
-   use(item):
+   use(item);
 }
 ```
 Keep in mind that the above example well create a copy of the objects in your vector. If you don't want or need this use a reference instead: `auto&`. If the object is not modified, don't forget the `const`:
@@ -99,7 +99,8 @@ Keep in mind that the above example well create a copy of the objects in your ve
 * `auto& x` for original items with modification
 * `auto const & x` original items w/o modification
 
-# Indentation, Brackets, Spaces and Newlines
+# Syntax Guidelines
+## Indentation, Brackets, Spaces and Newlines
 We strongly encourage you to stick to the K&R style, in particular the 1TBS:
 
 ```C++
@@ -142,7 +143,7 @@ Notice that the access modifiers (_public, private, protected_) are not indented
 Use spaces after commas and semicolons, i.e.:
 `for(size_t i=0; i < 100; i++)` or `myFunction(var1, var2)`, but not in front of them.
 
-# Namespaces
+## Namespaces
 Do not declare anything in namespace `std`, not even forward declarations of standard library classes.
 
 You **should not** use a _using-directive_ to make all names from a namespace available in a .cxx file, you **must not** do it in a .h file:
@@ -157,17 +158,17 @@ You may use a _using-declaration_ anywhere in a .cxx file, and in functions, met
 // Must be in a function, method or class in .h files.
 using ::foo::bar;
 ```
-# File extensions
+## File extensions
 C++ files should end with **.cxx** and headers with **.h**
 
-# Comments
+## Comments
 Note that you should _never_ describe the code itself. Assume that the person reading the code knows C++ better than you do, even though he or she does not know what you are trying to do:
 ```C++
 // Now go through the b array and make sure that if i occurs, 
 // the next element is i+1. 
 ... // Geez. What a useless comment.
 ```
-# Casts
+## Casts
 Do not use C-style casts, use C++ ones
 ```C++
 // Don't
@@ -177,7 +178,7 @@ float f = static_cast<float>(mInt);
 ```
 C++ style casts have several benefits: they are checked at compile time and more clearly show the intent of the programmer. It is also easier to search for them.
 
-# Arrays
+## Arrays
 Don't use raw C style arrays. You probably want to go with a STL container, in most cases `std::vector<T>`. If you're interfacing old libraries (e.g. ROOT) and need to use arrays, use `std::array<T,size>`, `std::array<...>::data()` allows to expose the underlying array.
 
 # Sources
