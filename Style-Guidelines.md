@@ -80,12 +80,17 @@ f(NULL); //will call #2
 f(nullptr); //will call #1
 ```
 ## const-correctness: make use of the `const` keyword
-Const-correctness is a concept which is usually confusing at first. It's basically there to save yourself from your own stupidity as well as the one of you co-developers or library users. Very simply put, if you'd remove all the `const` from your code, it would still work and do the same (to be fair, you need the change your `const_iterators` and stuff like that).
+Const-correctness is a concept which is usually confusing at first. It's basically there to save yourself from your own stupidity as well as the one of you co-developers or library users. Very simply put, if you'd remove all the `const` from your code, it would still work and do the same (to be fair, you need the change your `const_iterators` and stuff like that - remember `auto` :smile:).
 
-Using `const` is like stating your intentions to the compiler as well as to other developers. If you pass something via a const reference, you say "I want you to use this object, but you may not change it!". Very simply put, you should opt for as many `const` as possible, unless you want to change the object - but this should be determined after design before implementation.
+Using `const` is like stating your intentions to the compiler as well as to other developers. If you pass something via a const reference, you say "I want you to use this object, but you may not change it!". Very simply put, you should opt for as many `const` as possible, unless you want to change the (state of an) object.
 
 ## Use range-based loops
 
+Range-based loops are awesome. Use them. 
+
+```C++
+example
+```
 
 
 # Indentation, Brackets, Spaces and Newlines
