@@ -6,12 +6,12 @@ This an attempt to write a guide which shoul help you develop good quality code.
 
 ## Use owning smart pointers, use non-owning raw pointers and references
 ### Use owning smart pointers 
-Whenever you create an object and want to manage ownership, use a smart pointer. By default this should be unique_ptr. If it's obvious that ownership will be shared use shared_ptr, when in doubt use unique_ptr and move it to a shared_ptr when needed. The reason for this is that the reference count overhead is not present in unique_ptr and moving it to a shared_ptr when needed is typically much more efficient.
+Whenever you create an object and want to manage ownership, use a smart pointer. By default this should be `unique_ptr`. If it's obvious that ownership will be shared use `shared_ptr`, when in doubt use `unique_ptr` and move it to a `shared_ptr` when needed. The reason for this is that the reference count overhead is not present in `unique_ptr` and moving it to a `shared_ptr` when needed is typically much more efficient.
 
-Thus, a factory should always return a unique_ptr (or shared_ptr when needed). Make use of make_unique (or make_shared), this means if you type `new` (and also `delete`) somewhere, you're probably doing it wrong.
+Thus, a factory should always return a `unique_ptr` (or `shared_ptr` when needed). Make use of `make_unique` (or `make_shared`), this means if you type `new` (and also `delete`) somewhere, you're probably doing it wrong.
 
 ### Passing Smart Pointers
-Passing a smart pointer means you're participating in it's ownership - this is the only case when you want to do this. An example is the factore which should return a unique_ptr (smart_ptr when needed):
+Passing a smart pointer means you're participating in it's ownership - this is the only case when you want to do this. An example is the factore which should return a `unique_ptr` (`smart_ptr` when needed):
 
 ```C++
 unique_ptr<widget> factory();  //produce widget
