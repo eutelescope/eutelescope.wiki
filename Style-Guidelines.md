@@ -59,7 +59,12 @@ auto w = widget{12,34};
 //heap allocation
 auto w = make_unique<widget>();
 ```
-
+If you stick to this, there is no chance of uninitialised variables - how could the compiler deduce a type of an uninitialised variable?
+A special case is `base* bp = new derived();` there are several ways to solve this, how about:
+```C++
+auto bp = unique_ptr<base>{ make_unique>derived>() };
+```
+See the similarith? Smart, huh? 
 
 # Indentation, Brackets, Spaces and Newlines
 We strongly encourage you to stick to the K&R style, in particular the 1TBS:
