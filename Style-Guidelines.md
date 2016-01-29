@@ -89,9 +89,12 @@ Using `const` is like stating your intentions to the compiler as well as to othe
 Range-based loops are awesome. Use them. 
 
 ```C++
-example
+auto myList = get_list();
+for(auto entry: myList) {
+   use(item):
+}
 ```
-
+Keep in mind that the above example well create a copy of the objects in your vector. If you don't want or need this use a reference instead: `auto&`. If the object is not modified, don't forget the `const`.
 
 # Indentation, Brackets, Spaces and Newlines
 We strongly encourage you to stick to the K&R style, in particular the 1TBS:
