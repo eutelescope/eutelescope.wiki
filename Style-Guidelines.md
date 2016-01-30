@@ -184,7 +184,7 @@ Writing good code is a lot about learning to express your intentions in the prog
 class account{
 ...
 \*!Returns true if the user account is eligible for the bonus program.
- * This is the case if they choose to sign up for the benous program, 
+ * This is the case if they choose to sign up for the bonus program, 
  * indicated by the BONUS_PROGRAM_FLAG and have an account older than 
  * 100 days *\
 bool isEligibleForBonusProgram();
