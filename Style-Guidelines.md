@@ -173,13 +173,24 @@ Note that you should _never_ describe the code itself. Assume that the person re
 Consider following example:
 ```C++
 //Check if the account is eligible for bonus program
-if(account.age > 100 && (account.flags & BONUS_PROGRAM_FLAG){ //do something
+if(userAccount.age > 100 && (userAccount.flags & BONUS_PROGRAM_FLAG){ //do something
 ```
-While the comment definitely is OK - it doesn't explain what the code does, but why it does it - there are better ways to express yourself:
+While the comment definitely is OK - it doesn't explain what the code does, but why it does it, that's great - however, there are better ways to express yourself:
 ```C++
-if(account.isEligibleForBonusProgram()){ //do something
+if(userAccount.isEligibleForBonusProgram()){ //do something
 ```
+Writing good code is a lot about learning to express your intentions in the programming language. Try to minimise your comments in implementation code and comment a lot at library header, i.e. for the header where the account class and the isEligibleForBonusProgram() method is declared, you should have something like:
+```C++
+class account{
+...
+\*Returns true if the user account is eligible for the bonus program.
+ * This is the case if they choose to sign up for the benous program, indicated by the BONUS_PROGRAM_FLAG
+ * And have an account older than 100 days*/
+bool isEligibleForBonusProgram();
+...
+}
 
+```
 
 ## Casts
 Do not use C-style casts, use C++ ones
