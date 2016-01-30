@@ -192,6 +192,7 @@ bool isEligibleForBonusProgram();
 }
 
 ```
+As a simple rule of thumb: whenever you write a comment, think about if the comment describes what the code does or why the code does something. The latter case is fine, while in the initial caste the comment is probably unnecessary.
 
 ## Casts
 Do not use C-style casts, use C++ ones
