@@ -170,6 +170,17 @@ Note that you should _never_ describe the code itself. Assume that the person re
 // the next element is i+1. 
 ... // Geez. What a useless comment.
 ```
+Consider following example:
+```C++
+//Check if the account is eligible for bonus program
+if(account.age > 100 && (account.flags & BONUS_PROGRAM_FLAG){ //do something
+```
+While the comment definitely is OK - it doesn't explain what the code does, but why it does it - there are better ways to express yourself:
+```C++
+if(account.isEligibleForBonusProgram()){ //do something
+```
+
+
 ## Casts
 Do not use C-style casts, use C++ ones
 ```C++
