@@ -8,12 +8,12 @@ The next few items should give you easy to remember, simple patterns which you s
 
 ## Use owning smart pointers, use non-owning raw pointers and references
 ### Use owning smart pointers 
-Whenever you create an object and want to manage ownership, use a smart pointer. By default this should be `unique_ptr`. If it's obvious that ownership will be shared use `shared_ptr`, when in doubt use `unique_ptr` and move it to a `shared_ptr` when needed. The reason for this is that the reference count overhead is not present in `unique_ptr` and moving it to a `shared_ptr` when needed is typically much more efficient.
+Whenever you create an object and want to manage ownership, use a smart pointer. By default this should be `unique_ptr`. If it's obvious that ownership will be shared use `shared_ptr`, when in doubt use `unique_ptr` and move it via `move()` to a `shared_ptr` when needed. The reason for this is that the reference count overhead is not present in `unique_ptr` and moving it to a `shared_ptr` when needed is typically much more efficient.
 
-Thus, a factory should always return a `unique_ptr` (or `shared_ptr` when needed). Make use of `make_unique` (or `make_shared`), this means if you type `new` (and also `delete`) somewhere, you're probably doing it wrong.
+Thus, a factory should always return a `unique_ptr` (or `smart_ptr` when needed). Make use of `make_unique` (or `make_shared`), this means if you type `new` (and also `delete`) somewhere, you're probably doing it wrong.
 
 ### Passing Smart Pointers
-Passing a smart pointer means you're participating in it's ownership - this is the only case when you want to do this. An example is the factory which should return a `unique_ptr` (`smart_ptr` when needed):
+Passing a smart pointer means you're participating in its ownership - this is the only case when you want to do this. An example is the factory which should return a `unique_ptr` (`smart_ptr` when needed):
 
 ```C++
 unique_ptr<widget> factory();  //produce widget
@@ -22,7 +22,7 @@ void reseat(unique_ptr<widget>&); //will or might reseat ptr
 void dont(const unique_ptr<widget>&); //why would you want this?
 ```
 
-Pass a `unique_ptr` by value if want to transfer ownership to the called function, this is a so-called sink. If a function will or might change to where a `unique_ptr` points to, pass it by reference. You will never want to pass a const reference of a `unique_pty`. If you pass a const reference you will not participate in the ownership, therefore use raw pointers or references.
+Pass a `unique_ptr` by value if want to transfer ownership to the called function, this is a so-called sink. If a function will or might change to where a `unique_ptr` points to, pass it by reference. You will never want to pass a const reference of a `unique_ptr`. If you pass a const reference you will not participate in the ownership, therefore use raw pointers or references. (For  `shared_ptr` this is slightly different, check Herb Sutter's talk [LINK])
 
 ### Use non owning pointers and references
 
@@ -38,7 +38,7 @@ void f(widget* w){  //if optional
 }
 
 ```
-To pass a smart pointer to such a fuction, you simply call get() on it (or dereference it):
+To pass a smart pointer to such a function, you simply call get() on it (or dereference it):
 ```C++
 auto u = make_unique<widget>();
 f(u.get()); //or f(*u);
@@ -46,7 +46,7 @@ f(u.get()); //or f(*u);
 ## Use auto
 `auto` can do two things: it can track a type and it can stick to a type. There are several reasons to use `auto`: it will always use the correct type. Remember the times you got a compilation error because you used an `iterator` instead of a `const_iterator`? Good news - those times are over. Tracking a type will also ensure correctness when maintaining code. Think of a case where you change `int i = anotherInt*42` to `int i = anotherInt*42.0`. The updated code will still compile, but you probably didn't want the silent narrowing. The same goes with silent conversions. Or think of the case where you change a `map` to an `unordered_map`, you can call (e.g.) begin() on both of them, but the return type is different. Last and also least, auto usually is less typing (think of all your fancy templated class iterators). 
 
-Using auto doesn't change how C++ is typed - it still is a statically typed language. At compile-time all the types are known. Simply put, your compiler is smart enough to deduct the type.
+Using auto doesn't change how C++ is typed - it still is a statically typed language. At compile-time all the types are known. Simply put, your compiler is smart enough to deduce the type.
 
 ### Left-to-right auto style
 
@@ -66,10 +66,10 @@ A special case is `base* bp = new derived();` there are several ways to solve th
 ```C++
 auto bp = unique_ptr<base>{ make_unique<derived>() };
 ```
-See the similarith? Smart, huh? 
+See the similarity? Smart, huh? 
 
 ## Use the `nullptr` keyword
-There is a pointer literal for a null-pointer. Use it. Don't use the value `0` or the `NULL` macro. The reasons might not be so obvious, maybe following lines clarify why `nullptr` is better:
+There is a pointer literal for a null-pointer. Use it. Don't use the value `0` or the `NULL` macro. The reasons might not be so obvious, maybe the following lines clarify why `nullptr` is better:
 
 ```C++
 void f(char const *ptr); //#1
@@ -80,9 +80,9 @@ f(NULL); //will call #2
 f(nullptr); //will call #1
 ```
 ## const-correctness: make use of the `const` keyword
-Const-correctness is a concept which is usually confusing at first. It's basically there to save yourself from your own stupidity as well as the one of you co-developers or library users. Very simply put, if you'd remove all the `const` from your code, it would still work and do the same (to be fair, you need the change your `const_iterators` and stuff like that - remember `auto` :smile:).
+Const-correctness is a concept which is usually confusing at first. It's basically there to save yourself from your own stupidity as well as that one of you co-developers or library users. Very simply put, if you'd remove all the `const` from your code, it would still work and do the same (to be fair, you need the change your `const_iterators` and stuff like that - remember `auto` :smile:).
 
-Using `const` is like stating your intentions to the compiler as well as to other developers. If you pass something via a const reference, you say "I want you to use this object, but you may not change it!". Very simply put, you should opt for as many `const` as possible, unless you want to change the (state of an) object.
+Using `const` is like stating your intentions to the compiler as well as to other developers. If you pass something via a const reference, you say "I want you to use this object, but you may not change it!". Very simply put, you should opt for as much `const` as possible, unless you want to change the (state of an) object.
 
 A function which takes a non-const reference has the intention of modifying the referenced variable. If the function doesn't want to do this, this is a design flaw. Introduce const-correctness as early as possible. See [IsoCPP](https://isocpp.org/wiki/faq/const-correctness) for more info.
 
