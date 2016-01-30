@@ -173,7 +173,7 @@ Note that you should _never_ describe the code itself. Assume that the person re
 Consider following example:
 ```C++
 //Check if the account is eligible for bonus program
-if(userAccount.age > 100 && (userAccount.flags & BONUS_PROGRAM_FLAG)){ //do something
+if(userAccount.previousPurchaseCount >= 3 && (userAccount.flags & BONUS_PROGRAM_FLAG)){ //do something
 ```
 While the comment definitely is usefull (it doesn't explain what the code does, but why it does it) there are better ways to express yourself:
 ```C++
@@ -185,8 +185,7 @@ class account{
 ...
 \*!Returns true if the user account is eligible for the bonus program.
  * This is the case if they choose to sign up for the bonus program, 
- * indicated by the BONUS_PROGRAM_FLAG and have an account older than 
- * 100 days *\
+ * indicated by the BONUS_PROGRAM_FLAG and have made at least 3 purchases*\
 bool isEligibleForBonusProgram();
 ...
 }
