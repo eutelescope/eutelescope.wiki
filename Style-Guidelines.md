@@ -105,7 +105,8 @@ Keep in mind that the above example well create a copy of the objects in your ve
 Make use of the standard template library (STL), in particular of the container classes. Your default container should be the `vector<T>` and never use C-style arrays. If you stick to this, you're probably doing it right! Below are some tricks which you might not know yet:
 
 ### `vector<T>`
-
+You can call `reserve()` to allocate memory for your vector. If you either know or have a rough estimate of your vector's required capacity this might be a good idea. However, don't overthink this - typically the performance boost is not noticeable.
+You can access elements in a vector with either the `operator[]` or `at()`. The difference is the bound checking, i.e. since a vector knowns about its size it can check if you want to access an out of bounds element. `at()` does this bound check and will throw an exception if such happens, while `operator[]` will not do this and result in undefined behaviour. Therefore, if an out of bounds access might happen use `at()` while if performance really matters go for `operator[]`. Code which runs only once (e.g. during some initialisation or set-up), always use `at()` - in those cases the performance argument never holds true.
 
 
 # Syntax Guidelines
