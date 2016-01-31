@@ -1,6 +1,6 @@
 # About this guide
 
-This an attempt to write a guide which should help you develop good quality code. Instead of only telling you what _not_ to do, I will try to give you a collection of simple rules which you should try to stick to to improve your code. However, having some standardisation across our codebase is a necessity, so there will be some _old-school_ guidelines as well.
+This is an attempt to write a guide which should help you develop good quality code. Instead of only telling you what _not_ to do, I will try to give you a collection of simple rules which you should try to stick to to improve your code. However, having some standardisation across our codebase is a necessity, so there will be some _old-school_ guidelines as well.
 
 # What you should do
 
