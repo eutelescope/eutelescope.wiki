@@ -101,6 +101,13 @@ Keep in mind that the above example well create a copy of the objects in your ve
 * `auto& x` for original items with modification
 * `auto const & x` original items w/o modification
 
+## User STL containers
+Make use of the standard template library (STL), in particular of the container classes. Your default container should be the `vector<T>` and never use C-style arrays. If you stick to this, you're probably doing it right! Below are some tricks which you might not know yet:
+
+### `vector<T>`
+
+
+
 # Syntax Guidelines
 ## Indentation, Brackets, Spaces and Newlines
 We strongly encourage you to stick to the K&R style, in particular the 1TBS:
