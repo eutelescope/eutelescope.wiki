@@ -24,7 +24,7 @@ void dont(const unique_ptr<widget>&); //why would you want this?
 
 Pass a `unique_ptr` by value if want to transfer ownership to the called function, this is a so-called sink. If a function will or might change to where a `unique_ptr` points to, pass it by reference. You will never want to pass a const reference of a `unique_ptr`. If you pass a const reference you will not participate in the ownership, therefore use raw pointers or references. (For  `shared_ptr` this is slightly different, check Herb Sutter's talk [LINK])
 
-### Use non owning pointers and references
+### Use non owning raw pointers and references
 
 Here you can stick to what you've been doing all the time already:
 
