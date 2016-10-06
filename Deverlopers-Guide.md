@@ -8,7 +8,7 @@ Do not include GEAR headers in your processor, do not use GEAR directly! The GEA
 geo::gGeometry().initializeTGeoDescription(EUTELESCOPE::GEOFILENAME, EUTELESCOPE::DUMPGEOROOT);
 ``` 
 
-while including `#include "EUTelGeometryTelescopeGeoDescription.h"`
+while including `#include "EUTelGeometryTelescopeGeoDescription.h"` Once this is done, you can get the instance via `geo::gGeometry()` and use it to call the class' methods. E.g. call `auto sensorIDVec = geo::gGeometry().sensorIDsVec()` to obtain all sensor IDs present in the set-up. TODO: Document all functionality of EUTelGeometryTelescopeGeoDescription. 
 
 ## Interfacing LCIO Collections
 ## Interfacing Raw Pixel Data
