@@ -22,6 +22,22 @@ To access this data, obtain a pointer (TODO: should be reference) to the corresp
 
 However, EUTelUtility provides following function: `std::unique_ptr<EUTelTrackerDataInterfacer> getSparseData(IMPL::TrackerDataImpl* const data, SparsePixelType type)` which will return a `std::unique_ptr<EUTelTrackerDataInterfacer>` which acts as a base class for the various `EUTelTrackerDataInterfacerImpl<T>`.
 
+### Reading Data
+
+Let's discuss the two cases which you typically encounter where you will want to loop over your sparsified pixels. Either you want a generic processor which just sees all the pixels as `EUTelGenericSparsePixel`. For example you simply might be interested if pixel x|y is in the event, regardless of the actual pixel type. Generic processors for example for noise treatment do such tasks.
+
+```
+TrackerDataImpl* trackerData = dynamic_cast<TrackerDataImpl*>( pulseData->getTrackerData() );
+CellIDDecoder<TrackerDataImpl> trackerDecoder ( EUTELESCOPE::ZSCLUSTERDEFAULTENCODING );
+int pixelType = trackerDecoder(trackerData)["sparsePixelType"];
+
+auto sparseData = Utility::getSparseData(trackerData, pixelType);
+auto basePixelPtrVec = sparseData->getBasePixelPtrVec();
+
+for(auto pixel: basePixelPtrVec) {
+   ... //do work
+}
+```
 
 ## Interfacing Raw Pixel Data
 ## CellID Decoding
