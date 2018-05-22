@@ -1,9 +1,9 @@
-Depending on the average distance between planes, heuristic values for a DESY testbeam set-up are:
+Depending on the average distance between planes, heuristic values for a DESY testbeam set-up are. The heuristic constants provide the result in µm if the units are used as indicated.
 
 # Initial Alignment Step
 
 ### Distance between planes less than 3 cm:
-`res = 20. µm - eBeam[GeV]*1.5 µm/GeV`
+`res = 20. - eBeam[GeV]*1.5`
 
 ### Distance between planes between 3 cm and 10 cm:
 If beam energy is larger than 10 GeV:
