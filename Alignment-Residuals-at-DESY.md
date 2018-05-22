@@ -21,7 +21,7 @@ If beam energy is larger than 11 GeV:
 
 If below:
 
-`res = _100. - eBeam[GeV]*8`
+`res = 100. - eBeam[GeV]*8`
 
 # Subsequent Alignment Steps
 
