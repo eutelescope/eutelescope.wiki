@@ -1,4 +1,4 @@
-Depending on the average distance between planes, heuristic values for a DESY testbeam setu-up are:
+Depending on the average distance between planes, heuristic values for a DESY testbeam set-up are:
 
 # Initial Alignment Step
 
