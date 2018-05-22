@@ -3,7 +3,7 @@ Depending on the average distance between planes, heuristic values for a DESY te
 # Initial Alignment Step
 
 ### Distance between planes less than 3 cm:
-`res = 20. - eBeam[GeV]*1.5`
+`res = 20. µm - eBeam[GeV]*1.5 µm/GeV`
 
 ### Distance between planes between 3 cm and 10 cm:
 If beam energy is larger than 10 GeV:
