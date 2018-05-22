@@ -7,15 +7,20 @@ Depending on the average distance between planes, heuristic values are:
 
 ### Distance between planes between 3 cm and 10 cm:
 If beam energy is larger than 10 GeV:
+
   res = 6.
 
 If below:
+
    res = 50 - _eBeam[GeV]*3.8; 
 
 ### Distance above 10 cm:
 If beam energy is larger than 11 GeV:
+
   res = 8.
+
 If below:
+
   res = 100. - _eBeam*8
 
 # Subsequent Alignment Steps
