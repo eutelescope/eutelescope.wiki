@@ -17,7 +17,7 @@ void 	registerOutputCollection (const std::string &type, const std::string &name
 
 void 	registerInputCollections (const std::string &type, const std::string &name, const std::string &description, StringVec &parameter, const StringVec &defaultVal, int setSize=0)
 ```
-And ultimately a optional parameter:
+And ultimately an optional parameter:
 ```
 template<class T >
 void 	registerOptionalParameter (const std::string &name, const std::string &description, T &parameter, const T &defaultVal, int setSize=0)
@@ -34,7 +34,7 @@ or we initialise the default value as a float:
 ```
 registerOptionalParameter (fooBar, "A sample parameter [foo units]", _myFloatPar, 0.f);
 ```
-There is no need for any cast in the options. Don't do:
+There is no need for any cast in the options. **Don't do**:
 ```
 registerOptionalParameter (fooBar, "A sample parameter [foo units]", _myFloatPar, static_cast<float>(0.));
 ```
