@@ -69,14 +69,14 @@ However, EUTelUtility provides following function: `std::unique_ptr<EUTelTracker
 Let's discuss the two cases which you typically encounter where you will want to loop over your sparsified pixels. Either you want a generic processor which just sees all the pixels as `EUTelGenericSparsePixel`. For example you simply might be interested if pixel x|y is in the event, regardless of the actual pixel type. Generic processors for example for noise treatment do such tasks.
 
 ```
-TrackerDataImpl* trackerData = dynamic_cast<TrackerDataImpl*>( pulseData->getTrackerData() );
+auto trackerData = dynamic_cast<TrackerDataImpl*>( pulseData->getTrackerData() );
 CellIDDecoder<TrackerDataImpl> trackerDecoder ( EUTELESCOPE::ZSCLUSTERDEFAULTENCODING );
 int pixelType = trackerDecoder(trackerData)["sparsePixelType"];
 
 auto sparseData = Utility::getSparseData(trackerData, pixelType);
-auto basePixelPtrVec = sparseData->getBasePixelPtrVec();
+auto const & basePixelPtrVec = sparseData->getBasePixelPtrVec();
 
-for(auto pixel: basePixelPtrVec) {
+for(auto const & pixel: basePixelPtrVec) {
    ... //do work
 }
 ```
