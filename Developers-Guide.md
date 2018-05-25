@@ -1,5 +1,50 @@
 # Introduction
 
+## Processor Parameters
+
+Every processor has parameters. `Marlin` provides the interface so that parameters can be parsed from the steering files to the executed code. There are a total of four possible parameters:
+
+A mandatory parameter:
+```
+template<class T >
+void 	registerProcessorParameter (const std::string &name, const std::string &description, T &parameter, const T &defaultVal, int setSize=0)
+```
+
+For collections there are two functions for a single input and output collection, and for for mutliple input collections:
+```
+void 	registerInputCollection (const std::string &type, const std::string &name, const std::string &description, std::string &parameter, const std::string &defaultVal, int setSize=0)
+
+void 	registerOutputCollection (const std::string &type, const std::string &name, const std::string &description, std::string &parameter, const std::string &defaultVal, int setSize=0)
+
+void 	registerInputCollections (const std::string &type, const std::string &name, const std::string &description, StringVec &parameter, const StringVec &defaultVal, int setSize=0)
+```
+
+And ultimately a optional parameter:
+```
+template<class T >
+void 	registerOptionalParameter (const std::string &name, const std::string &description, T &parameter, const T &defaultVal, int setSize=0)
+```
+
+The important part to notice is the templated structure of this code, no silent narrowing will take place:
+
+```
+registerOptionalParameter (fooBar, "A sample parameter [foo units]", _myFloatPar, 0.);
+```
+
+Assuming that `_myFloatPar` is a reference to a `float` type, this will result in a compilation error. There are two proper solutions, either we want the parameter to be a double anyway:
+```
+registerOptionalParameter (fooBar, "A sample parameter [foo units]", _myDoublePar, 0.);
+```
+or we initialise the default value as a float:
+```
+registerOptionalParameter (fooBar, "A sample parameter [foo units]", _myDoublePar, 0.f);
+```
+There is no need for any cast in the options. Don't do:
+```
+registerOptionalParameter (fooBar, "A sample parameter [foo units]", _myFloatPar, static_cast<float>(0.));
+```
+or anything like this.
+
 ## Interfacing Telescope Geometry
 
 Do not include GEAR headers in your processor, do not use GEAR directly! The GEAR files must be interfaced via the `EUTelGeometryTelescopeGeoDescription`. It is implemented as a singleton (let's not have a fundamental discussion on how bad this is) and needs to be initialised via:
