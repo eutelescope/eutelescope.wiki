@@ -1,4 +1,4 @@
-Depending on the average distance between planes, heuristic values for a DESY testbeam set-up are. Results are in µm if the units are used as indicated.
+Depending on the average distance between planes, heuristic values for a DESY testbeam set-up are. Results are in µm if the units are used as indicated. **Processors will take mm, so please make sure to convert to this.**
 
 # Initial Alignment Step
 
