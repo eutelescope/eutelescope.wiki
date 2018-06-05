@@ -5,6 +5,7 @@ see http://eutelescope.web.cern.ch/content/installation
 ## Quick installations
 
 ### BIRD (HTCondor) former NAF at DESY
+under construction
 
 Computercluster: https://confluence.desy.de/pages/viewpage.action?pageId=67639562
 ```
@@ -38,4 +39,16 @@ scl enable devtoolset-4 bash
 Run the installation:
 ```
 ./ilcsoft-install -i examples/eutelescope/release-standalone.cfg
+```
+
+## Modification & Re-Compiling
+under construction
+
+If you are changing code in Eutelescope after a installation, e.g. in
+```
+v01-19-02/Eutelescope/master/...
+```
+and you want to re-compile the code, just run here the building:
+```
+todo
 ```
