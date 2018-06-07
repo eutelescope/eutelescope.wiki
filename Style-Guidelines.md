@@ -214,5 +214,21 @@ C++ style casts have several benefits: they are checked at compile time and more
 ## Arrays
 Don't use raw C style arrays. You probably want to go with a STL container, in most cases `std::vector<T>`. If you're interfacing old libraries (e.g. ROOT) and need to use arrays, use `std::array<T,size>`, `std::array<...>::data()` allows to expose the underlying array.
 
+# Framework Specific Guidelines
+
+## Preprocessor `if` Statements
+
+Many old parts of the code have parts like:
+
+```
+#if defined(USE_ROOT) || defined(MARLIN_USE_ROOT)
+#include "TMatrixD.h"
+#else
+#error *** You need ROOT to compile this code.  ***
+#endif
+```
+
+Nowadays we only build with `ROOT` and `AIDA` - these checks are not required and only obscure code. Remove them if you stumble over them and don't include new ones. The only `#define` checks and statements should be for header guards!
+
 # Sources
 Many of those examples were kindly taken from [Wikipedia](https://en.wikipedia.org/wiki/Indent_style), others from the [Google C++ Style Guide](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html).
