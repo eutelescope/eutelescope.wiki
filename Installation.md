@@ -22,12 +22,12 @@ ssh USER@naf-atlas
 Choose installation location (e.g. on dust) and define path using the ILCSOFT environment variable:
 ```
 export ILCSOFT=/nfs/dust/atlas/user/USER/NAME
+mkdir -p $ILCSOFT
 ```
 
 Enable the right compilers, modern git version and environments:
 ```
-scl enable devtoolset-4 bash
-scl enable rh-git29 bash
+scl enable devtoolset-4 rh-git29 bash
 ```
 
 Get code and branch adjusted for NAF:
