@@ -4,8 +4,8 @@
 
 # Parameters per processor
 ## Converter
-* NoOfEvents: in config.cfg, number of events that defines a "cycle", used to get the noise (denominator of noise ratio)
-* Noise: defined in `steering-templates/converter-tmp.xml`, by default 0.001: pixel is rejected? if firing more than this noise cut over a cycle of events.
+* `NoOfEvents`: in config.cfg, number of events that defines a "cycle", used to get the noise (denominator of noise ratio)
+* `Noise`: defined in `steering-templates/converter-tmp.xml`, by default 0.001: pixel is rejected? if firing more than this noise cut over a cycle of events.
 
 
 
