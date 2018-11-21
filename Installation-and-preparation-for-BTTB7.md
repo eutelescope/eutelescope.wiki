@@ -1,0 +1,1 @@
+Here will follow in time the instructions for the installation and preparation for the BTTB7 hands-on for EUTelescope.
