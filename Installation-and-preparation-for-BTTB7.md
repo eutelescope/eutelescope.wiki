@@ -9,6 +9,6 @@ There are different options to use/install EUTelescope in advance
 
 * Have an installation on the NAF (DESY) according to https://github.com/eutelescope/eutelescope/wiki/Installation
 
-* Run our docker file wherever you want: Run the docker image according to this [instruction](files/instructions_docker_eutelescope.pdf)
+* Run our docker image wherever you want: Run the docker image according to this [instruction](files/instructions_docker_eutelescope.pdf "Instructions").
 
 * Have an installation on LXPLUS (CERN): You are lucky, we are not that experienced with this environment. So please show us how you have managed it :)
