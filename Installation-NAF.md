@@ -1,10 +1,9 @@
-# Installation
+# NAF Installation
 
-see http://eutelescope.web.cern.ch/content/installation
+See http://eutelescope.web.cern.ch/content/installation for general instuctions.
 
-## Quick installations
 
-### BIRD (HTCondor) former NAF at DESY
+## BIRD (HTCondor) former NAF at DESY
 
 <!---
 Computercluster: https://confluence.desy.de/pages/viewpage.action?pageId=67639562
