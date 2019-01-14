@@ -1,5 +1,4 @@
 # Instructions for the installation and preparation for the BTTB7 hands-on for EUTelescope
-Thursday 17th January 2018, 2pm in the S'Cool LAB
 
 **Please bring your Laptop to the tutorials -- even if you don't have an installation.**
 
