@@ -22,4 +22,9 @@ There are different options to use/install EUTelescope in advance
 [[files/instructions_docker_eutelescope.pdf]]
 --->
 
-* Have an installation on LXPLUS (CERN): You are lucky, we are not that experienced with this environment. So please show us how you have managed it :)
+* To install the EUTelescope version needed for the tutorials follow these steps:
+
+1. `export ILCSOFT=/path/where/you/want/to/install`
+2. `mkdir -p $ILCSOFT && cd $ILCSOFT`
+3. `git clone -b dev-findpython https://github.com/eutelescope/ilcinstall $ILCSOFT/ilcinstall`
+4. `source /cvmfs/sft.cern.ch/lcg/releases/LCG_88/ROOT/6.08.06/x86_64-slc6-gcc62-opt/ROOT-env.sh`
