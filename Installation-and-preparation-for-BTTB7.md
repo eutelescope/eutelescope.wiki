@@ -22,7 +22,7 @@ There are different options to use/install EUTelescope in advance
 [[files/instructions_docker_eutelescope.pdf]]
 --->
 
-* To install the EUTelescope version needed for the tutorials follow these steps:
+* To install the EUTelescope version needed for the tutorials on lxplus follow these steps:
 
 1. `export ILCSOFT=/path/where/you/want/to/install`
 2. `mkdir -p $ILCSOFT && cd $ILCSOFT`
