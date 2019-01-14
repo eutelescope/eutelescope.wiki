@@ -17,11 +17,6 @@ There are different options to use/install EUTelescope in advance
 3. `source /afs/cern.ch/work/e/edrossi/public/BTTBExample/v01-19-02/Eutelescope/master/build_env.sh`
 4. `source /afs/cern.ch/work/e/edrossi/public/BTTBExample/v01-19-02/init_ilcsoft.sh`
 
-then enter the folder GBL_DUT and open the file config.cfg. In that file change the BasePath to the full path of your current GBL_DUT folder. Then copy and paste this:
-
-source /afs/cern.ch/work/e/edrossi/public/BTTBExample/v01-19-02/Eutelescope/master/build_env.sh
-source /afs/cern.ch/work/e/edrossi/public/BTTBExample/v01-19-02/init_ilcsoft.sh
-
 <!---
 [instruction](/files/instructions_docker_eutelescope.pdf "Instructions").
 [[files/instructions_docker_eutelescope.pdf]]
