@@ -11,6 +11,8 @@ There are different options to use/install EUTelescope in advance
 
 * Run our docker image wherever you want: Run the docker image according to this [instructions](https://github.com/eutelescope/eutelescope.github.io/blob/master/files/instructions_docker_eutelescope.pdf)
 
+* A working installation is provided on lxplus for users with access to afs and cvmfs.
+
 <!---
 [instruction](/files/instructions_docker_eutelescope.pdf "Instructions").
 [[files/instructions_docker_eutelescope.pdf]]
