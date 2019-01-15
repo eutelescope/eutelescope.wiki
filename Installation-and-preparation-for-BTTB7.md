@@ -12,7 +12,7 @@ There are different options to use/install EUTelescope in advance
 
 * To install the EUTelescope version needed for the tutorials on lxplus follow these steps:
 
-1. `export ILCSOFT=/path/where/you/want/to/install`
+  1. `export ILCSOFT=/path/where/you/want/to/install`
 2. `mkdir -p $ILCSOFT && cd $ILCSOFT`
 3. `git clone -b dev-findpython https://github.com/eutelescope/ilcinstall $ILCSOFT/ilcinstall`
 4. `scl enable rh-git29 bash`
