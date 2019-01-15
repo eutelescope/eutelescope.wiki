@@ -37,8 +37,6 @@ To get the version needed for this tutorial, please switch the branch and re-com
 ***
 
 ***
-
-
 * A working installation is provided on lxplus for users with access to afs and cvmfs. To use it follow the next points:
 
 1. `scp -r /afs/cern.ch/work/e/edrossi/public/BTTBExample/v01-19-02/Eutelescope/master/jobsub/examples /path/you/want`
@@ -53,8 +51,20 @@ To get the version needed for this tutorial, please switch the branch and re-com
 
 ***
 
-For getting the GBL_noDUT 701 raw file:
+Run one of these examples in jobsub/examples/... and follow the README.md there:
+* GBL_noDUT
+* GBL_SUT
+* GBL_DUT
+
+***
+If you don't have afs access, please get the data files here
 * https://desycloud.desy.de/index.php/s/tSqPCcFFMJWaaFJ
+
+For getting the GBL_noDUT run701 raw file (EUDAQ2 data, already converted):
 * Go to: EutelTestData/TestExampleGBL_noDUT
 * Download just this file: `run000701.slcio`
+
+For the GBL_noDUT run117 raw file (EUDAQ1 raw data, will be converted in the first step):
+* Go to: EutelTestData/TestExampleGBL_noDUT
+* Download just this file: `run000117.raw`
 
