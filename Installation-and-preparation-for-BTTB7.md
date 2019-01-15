@@ -4,13 +4,13 @@
 
 There are different options to use/install EUTelescope in advance
 
-* Come with your installation on your Laptop: Run the installation according to http://eutelescope.web.cern.ch/content/installation
+* Come with your installation on your **Laptop**: Run the installation according to http://eutelescope.web.cern.ch/content/installation
 
-* Have an installation on the NAF (DESY) according to https://github.com/eutelescope/eutelescope/wiki/Installation
+* Have an installation on the **NAF (DESY)** according to https://github.com/eutelescope/eutelescope/wiki/Installation
 
-* Run our docker image wherever you want: Run the docker image according to this [instructions](https://github.com/eutelescope/eutelescope.github.io/blob/master/files/instructions_docker_eutelescope.pdf)
+* Run our **docker** image wherever you want: Run the docker image according to this [instructions](https://github.com/eutelescope/eutelescope.github.io/blob/master/files/instructions_docker_eutelescope.pdf)
 
-* To install the EUTelescope on lxplus follow these steps:
+* To install the EUTelescope on **lxplus** follow these steps:
 
   1. `export ILCSOFT=/path/where/you/want/to/install`
   2. `mkdir -p $ILCSOFT && cd $ILCSOFT`
