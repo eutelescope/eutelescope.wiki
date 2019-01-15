@@ -24,15 +24,15 @@ There are different options to use/install EUTelescope in advance
   8. Wait more than one hour
 
 
-To get the version needed for this tutorial, please switch the branch and re-compile: 
-  9. `cd $ILCSOFT/v01-19-02/Eutelescope/master/`
-  10. `source ../../init_ilcsoft.sh`
-  11. `source build_env.sh`
-  12. `git fetch origin`
-  13. `git checkout -b BTTB7 origin/BTTB7gbl_work`
-  14. `cd build`
-  15. `rm -rf * && cmake ..`
-  16. `make install`
+To get the version needed for this tutorial, please switch the branch and re-compile (step 1-3 only if you haven't set it yet):
+1. `cd $ILCSOFT/v01-19-02/Eutelescope/master/`
+2. `source ../../init_ilcsoft.sh`
+3. `source build_env.sh`
+4. `git fetch origin`
+5. `git checkout -b BTTB7 origin/BTTB7gbl_work`
+6. `cd build`
+7. `rm -rf * && cmake ..`
+8. `make install`
 
 ***
 
