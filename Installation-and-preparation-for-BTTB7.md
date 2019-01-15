@@ -26,12 +26,12 @@ There are different options to use/install EUTelescope in advance
 
 1. `export ILCSOFT=/path/where/you/want/to/install`
 2. `mkdir -p $ILCSOFT && cd $ILCSOFT`
-3. `git clone -b dev-findpython https://github.com/eutelescope/ilcinstall $ILCSOFT/ilcinstall`
-4. `source /cvmfs/sft.cern.ch/lcg/releases/LCG_88/ROOT/6.08.06/x86_64-slc6-gcc62-opt/ROOT-env.sh`
-5. open the file `examples/eutelescope/release-standalone.cfg` and replace the lines 157 and 158 with:
+3. `scl enable rh-git29 bash`
+4. `git clone -b dev-findpython https://github.com/eutelescope/ilcinstall $ILCSOFT/ilcinstall`
+5. `source /cvmfs/sft.cern.ch/lcg/releases/LCG_88/ROOT/6.08.06/x86_64-slc6-gcc62-opt/ROOT-env.sh`
+6. `cd ilcsoft` and open the file `examples/eutelescope/release-standalone.cfg` and replace the lines 157 and 158 with:
 `ROOT_PATH= "/cvmfs/sft.cern.ch/lcg/releases/LCG_88/ROOT/6.08.06/x86_64-slc6-gcc62-opt/"`
 `ilcsoft.use( ROOT( ROOT_PATH ))`
-6. `scl enable rh-git29 bash`
 7. `./ilcsoft-install -i examples/eutelescope/release-standalone.cfg`
 8. Wait more than one hour
 9. `cd $ILCSOFT/v01-19-02/Eutelescope/master/`
