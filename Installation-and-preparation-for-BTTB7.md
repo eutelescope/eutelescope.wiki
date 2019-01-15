@@ -10,20 +10,6 @@ There are different options to use/install EUTelescope in advance
 
 * Run our docker image wherever you want: Run the docker image according to this [instructions](https://github.com/eutelescope/eutelescope.github.io/blob/master/files/instructions_docker_eutelescope.pdf)
 
-* A working installation is provided on lxplus for users with access to afs and cvmfs. To use it follow the next points:
-
-1. `scp -r /afs/cern.ch/work/e/edrossi/public/BTTBExample/v01-19-02/Eutelescope/master/jobsub/examples /path/you/want`
-2. Access the example you want to run on and open its configuration file. Modify the BasePath to your full path to the example folder.
-3. `source /afs/cern.ch/work/e/edrossi/public/BTTBExample/v01-19-02/Eutelescope/master/build_env.sh`
-4. `source /afs/cern.ch/work/e/edrossi/public/BTTBExample/v01-19-02/init_ilcsoft.sh`
-
-<!---
-[instruction](/files/instructions_docker_eutelescope.pdf "Instructions").
-[[files/instructions_docker_eutelescope.pdf]]
---->
-
-***
-
 * To install the EUTelescope version needed for the tutorials on lxplus follow these steps:
 
 1. `export ILCSOFT=/path/where/you/want/to/install`
@@ -44,3 +30,22 @@ There are different options to use/install EUTelescope in advance
 14. `cd build`
 15. `rm -rf * && cmake ..`
 16. `make install`
+
+***
+
+***
+
+
+* A working installation is provided on lxplus for users with access to afs and cvmfs. To use it follow the next points:
+
+1. `scp -r /afs/cern.ch/work/e/edrossi/public/BTTBExample/v01-19-02/Eutelescope/master/jobsub/examples /path/you/want`
+2. Access the example you want to run on and open its configuration file. Modify the BasePath to your full path to the example folder.
+3. `source /afs/cern.ch/work/e/edrossi/public/BTTBExample/v01-19-02/Eutelescope/master/build_env.sh`
+4. `source /afs/cern.ch/work/e/edrossi/public/BTTBExample/v01-19-02/init_ilcsoft.sh`
+
+<!---
+[instruction](/files/instructions_docker_eutelescope.pdf "Instructions").
+[[files/instructions_docker_eutelescope.pdf]]
+--->
+
+***
