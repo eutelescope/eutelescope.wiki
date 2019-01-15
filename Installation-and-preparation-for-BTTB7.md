@@ -25,8 +25,8 @@ There are different options to use/install EUTelescope in advance
 9. `cd $ILCSOFT/v01-19-02/Eutelescope/master/`
 10. `source ../../init_ilcsoft.sh`
 11. `source build_env.sh`
-12. `git remote add devel https://github.com/beam-telescopes/eutelescope.git`
-13. `git checkout -b gbl_work devel/gbl_work`
+12. `git fetch origin`
+13. `git checkout -b BTTB7 origin/BTTB7gbl_work`
 14. `cd build`
 15. `rm -rf * && cmake ..`
 16. `make install`
