@@ -60,6 +60,8 @@ Run one of these examples in jobsub/examples/... and follow the README.md there:
 If you don't have afs access, please get the data files here
 * https://desycloud.desy.de/index.php/s/tSqPCcFFMJWaaFJ
 
+### GBL_noDUT
+
 For getting the GBL_noDUT run701 raw file (EUDAQ2 data, already converted):
 * Go to: EutelTestData/TestExampleGBL_noDUT
 * Download just this file: `run000701.slcio`
@@ -68,3 +70,22 @@ For the GBL_noDUT run117 raw file (EUDAQ1 raw data, will be converted in the fir
 * Go to: EutelTestData/TestExampleGBL_noDUT
 * Download just this file: `run000117.raw`
 
+### GBL_SUT
+
+For getting the GBL_SUT run699 raw file (EUDAQ2 data, Alu sample):
+* Go to: EutelTestData/TestExampleGBL_SUT
+* Download just this file: `run000699.slcio`
+
+For getting the GBL_SUT run681 raw file (EUDAQ2 data, Cu sample):
+* Go to: EutelTestData/TestExampleGBL_SUT
+* Download just this file: `run000699.slcio`
+
+For the GBL_noDUT run117 raw file (EUDAQ1 raw data, Cu sample):
+* Go to: EutelTestData/TestExampleGBL_SUT
+* Download just this file: `run000110.raw`
+
+### GBL_DUT
+
+For getting the GBL_DUT run2365 raw file (EUDAQ2 data):
+* Go to: EutelTestData/TestExampleGBL_DUT
+* Download just this file: `run002365.slcio`
