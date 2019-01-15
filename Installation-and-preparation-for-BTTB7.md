@@ -10,26 +10,29 @@ There are different options to use/install EUTelescope in advance
 
 * Run our docker image wherever you want: Run the docker image according to this [instructions](https://github.com/eutelescope/eutelescope.github.io/blob/master/files/instructions_docker_eutelescope.pdf)
 
-* To install the EUTelescope version needed for the tutorials on lxplus follow these steps:
+* To install the EUTelescope on lxplus follow these steps:
 
   1. `export ILCSOFT=/path/where/you/want/to/install`
-2. `mkdir -p $ILCSOFT && cd $ILCSOFT`
-3. `git clone -b dev-findpython https://github.com/eutelescope/ilcinstall $ILCSOFT/ilcinstall`
-4. `scl enable rh-git29 bash`
-5. `source /cvmfs/sft.cern.ch/lcg/releases/LCG_88/ROOT/6.08.06/x86_64-slc6-gcc62-opt/ROOT-env.sh`
-6. `cd ilcinstaller` and open the file `examples/eutelescope/release-standalone.cfg` and replace the lines 157 and 158 with:
+  2. `mkdir -p $ILCSOFT && cd $ILCSOFT`
+  3. `git clone -b dev-findpython https://github.com/eutelescope/ilcinstall $ILCSOFT/ilcinstall`
+  4. `scl enable rh-git29 bash`
+  5. `source /cvmfs/sft.cern.ch/lcg/releases/LCG_88/ROOT/6.08.06/x86_64-slc6-gcc62-opt/ROOT-env.sh`
+  6. `cd ilcinstaller` and open the file `examples/eutelescope/release-standalone.cfg` and replace the lines 157 and 158 with:
 `ROOT_PATH= "/cvmfs/sft.cern.ch/lcg/releases/LCG_88/ROOT/6.08.06/x86_64-slc6-gcc62-opt/"`
 `ilcsoft.use( ROOT( ROOT_PATH ))`
-7. `./ilcsoft-install -i examples/eutelescope/release-standalone.cfg`
-8. Wait more than one hour
-9. `cd $ILCSOFT/v01-19-02/Eutelescope/master/`
-10. `source ../../init_ilcsoft.sh`
-11. `source build_env.sh`
-12. `git fetch origin`
-13. `git checkout -b BTTB7 origin/BTTB7gbl_work`
-14. `cd build`
-15. `rm -rf * && cmake ..`
-16. `make install`
+  7. `./ilcsoft-install -i examples/eutelescope/release-standalone.cfg`
+  8. Wait more than one hour
+
+
+To get the version needed for this tutorial, please switch the branch and re-compile: 
+  9. `cd $ILCSOFT/v01-19-02/Eutelescope/master/`
+  10. `source ../../init_ilcsoft.sh`
+  11. `source build_env.sh`
+  12. `git fetch origin`
+  13. `git checkout -b BTTB7 origin/BTTB7gbl_work`
+  14. `cd build`
+  15. `rm -rf * && cmake ..`
+  16. `make install`
 
 ***
 
