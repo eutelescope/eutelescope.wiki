@@ -55,5 +55,6 @@ To get the version needed for this tutorial, please switch the branch and re-com
 
 For getting the GBL_noDUT 701 raw file:
 * https://desycloud.desy.de/index.php/s/tSqPCcFFMJWaaFJ
-* 
+* Go to: EutelTestData/TestExampleGBL_noDUT
+* Download just this file: `run000701.slcio`
 
