@@ -17,7 +17,7 @@ There are different options to use/install EUTelescope in advance
   3. `git clone -b dev-findpython https://github.com/eutelescope/ilcinstall $ILCSOFT/ilcinstall`
   4. `scl enable rh-git29 bash`
   5. `source /cvmfs/sft.cern.ch/lcg/releases/LCG_88/ROOT/6.08.06/x86_64-slc6-gcc62-opt/ROOT-env.sh`
-  6. `cd ilcinstaller` and open the file `examples/eutelescope/release-standalone.cfg` and replace the lines 157 and 158 with:
+  6. `cd ilcinstall` and open the file `examples/eutelescope/release-standalone.cfg` and replace the lines 157 and 158 with:
 `ROOT_PATH= "/cvmfs/sft.cern.ch/lcg/releases/LCG_88/ROOT/6.08.06/x86_64-slc6-gcc62-opt/"`
 `ilcsoft.use( ROOT( ROOT_PATH ))`
   7. `./ilcsoft-install -i examples/eutelescope/release-standalone.cfg`
@@ -29,7 +29,7 @@ To get the version needed for this tutorial, please switch the branch and re-com
 2. `source ../../init_ilcsoft.sh`
 3. `source build_env.sh`
 4. `git fetch origin`
-5. `git checkout -b BTTB7 origin/BTTB7gbl_work`
+5. `git checkout -b BTTB7 origin/BTTB7`
 6. `cd build`
 7. `rm -rf * && cmake ..`
 8. `make install`
