@@ -14,7 +14,7 @@ Getting a docker image in interactive mode and with mount points:
 
 ```
 docker run -it \
-           --mount type=bind,source=/home/arling/DESYcloud/local/eutelescope/testDocker,target=/output \
+           --mount type=bind,source=YOURPATH,target=/output \
            eutelescope/eutel-ubuntu18_new:latest
 ```
 
