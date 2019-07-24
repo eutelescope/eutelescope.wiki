@@ -23,6 +23,7 @@ Choose installation location (e.g. on dust) and define path using the ILCSOFT en
 export ILCSOFT=/nfs/dust/atlas/user/USER/NAME
 mkdir -p $ILCSOFT
 ```
+USER is your DESY account name, as NAME you can set eutelescope for example.
 
 Enable the right compilers, modern git version and environments:
 ```
@@ -32,13 +33,17 @@ scl enable devtoolset-4 rh-git29 bash
 Get code and branch adjusted for NAF:
 ```
 cd $ILCSOFT
-git clone -b dev-desynaf https://github.com/eutelescope/ilcinstall 
+git clone -b master https://github.com/eutelescope/ilcinstall 
 ```
 
-Run the installation:
+Run the full/stand-alone installation (July 2019: successfully tested!):
 ```
 cd ilcinstall
-./ilcsoft-install -i examples/eutelescope/release-standalone.cfg
+./ilcsoft-install -i releases/release-desynaf-standalone.cfg
+```
+or using pre-compiled resources (July 2019: not working on NAF):
+```
+./ilcsoft-install -i releases/release-desynaf-cvmfs.cfg
 ```
 
 ## Modification & Re-Compiling
