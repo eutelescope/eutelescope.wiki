@@ -24,8 +24,15 @@ There are different options to use/install EUTelescope in advance:
 - the `cvmfs` version uses a ROOT environment from CVMFS
 - a `standalone` version is currently not available due to ROOT issues
 
+***
+
+## Usage (without installation)
+
 ### **Docker**:
 - more to follow here...
+
+### **AFS**
+- ...
 
 
 ***
