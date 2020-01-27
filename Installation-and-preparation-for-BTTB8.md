@@ -8,6 +8,25 @@ There are different options to use/install EUTelescope in advance:
 
 
 
+* **Local** installation on your Laptop:
+- run the installation following the README of [ilCinstall](https://github.com/eutelescope/iLCInstall)
+- for the `standalone` version, a complete ROOT version is installed (takes some time...)
+- for the `nocmakenoroot` version, you need a CMake and ROOT installation (for ROOT, the GDML build option have to be enabled!)
+
+* **DESYNAF** installation:
+- run the installation following the README of [ilCinstall](https://github.com/eutelescope/iLCInstall)
+- for the `standalone` version, a complete ROOT version is installed (takes some time...)
+- for the `cvmfs` version, a ROOT environment is sourced from CVMFS as appropriate to the system
+
+* **LXPLUS** installation:
+- run the installation following the README of [ilCinstall](https://github.com/eutelescope/iLCInstall)
+- the `cvmfs` version uses a ROOT environment from CVMFS
+- a `standalone` version is currently not available do to ROOT issues
+
+* **Docker**:
+- more to follow here...
+
+
 ***
 
 ## Example files (in case of no AFS access)
