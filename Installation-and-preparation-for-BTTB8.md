@@ -4,8 +4,8 @@
 
 There are different options to use/install EUTelescope in advance:
 
+--- for now, please refer to the information in [BTTB7-instructions](https://github.com/eutelescope/eutelescope/wiki/Installation-and-preparation-for-BTTB7), this will be updated later this day ---
 
-...
 
 
 ***
