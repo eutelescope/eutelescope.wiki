@@ -1,13 +1,11 @@
 # Instructions for the installation and preparation for the BTTB8 hands-on for EUTelescope
 
-**Please bring your Laptop to the tutorials -- even if you don't have an installation.**
+**Please bring your Laptop to the tutorial -- even if you don't have an installation.**
 
 ***
 
 ## Installation
-There are different options to use/install EUTelescope in advance:
-
---- for now, please refer to the information in [BTTB7-instructions](https://github.com/eutelescope/eutelescope/wiki/Installation-and-preparation-for-BTTB7), this will be updated later this day ---
+There are different options to install EUTelescope in advance:
 
 ### **Local** installation on your Laptop:
 - run the installation following the README of [ilCinstall](https://github.com/eutelescope/iLCInstall) for local
@@ -27,6 +25,8 @@ There are different options to use/install EUTelescope in advance:
 ***
 
 ## Usage (without installation)
+
+There are also different options to just use EUTelescope for the tutorial:
 
 ### **Docker**:
 - more to follow here...
