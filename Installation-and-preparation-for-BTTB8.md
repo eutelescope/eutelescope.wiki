@@ -4,7 +4,7 @@
 
 ***
 
-## INSTALLATION 
+## Installation
 There are different options to use/install EUTelescope in advance:
 
 --- for now, please refer to the information in [BTTB7-instructions](https://github.com/eutelescope/eutelescope/wiki/Installation-and-preparation-for-BTTB7), this will be updated later this day ---
@@ -22,7 +22,7 @@ There are different options to use/install EUTelescope in advance:
 ### **LXPLUS** installation:
 - run the installation following the README of [ilCinstall](https://github.com/eutelescope/iLCInstall)
 - the `cvmfs` version uses a ROOT environment from CVMFS
-- a `standalone` version is currently not available do to ROOT issues
+- a `standalone` version is currently not available due to ROOT issues
 
 ### **Docker**:
 - more to follow here...
