@@ -10,17 +10,17 @@ There are different options to use/install EUTelescope in advance:
 --- for now, please refer to the information in [BTTB7-instructions](https://github.com/eutelescope/eutelescope/wiki/Installation-and-preparation-for-BTTB7), this will be updated later this day ---
 
 ### **Local** installation on your Laptop:
-- run the installation following the README of [ilCinstall](https://github.com/eutelescope/iLCInstall)
+- run the installation following the README of [ilCinstall](https://github.com/eutelescope/iLCInstall) for local
 - for the `standalone` version, a complete ROOT version is installed (takes some time...)
 - for the `nocmakenoroot` version, you need a CMake and ROOT installation (for ROOT, the GDML build option have to be enabled!)
 
 ### **DESYNAF** installation:
-- run the installation following the README of [ilCinstall](https://github.com/eutelescope/iLCInstall)
+- run the installation following the README of [ilCinstall](https://github.com/eutelescope/iLCInstall) for DESYNAF
 - for the `standalone` version, a complete ROOT version is installed (takes some time...)
 - for the `cvmfs` version, a ROOT environment is sourced from CVMFS as appropriate to the system
 
 ### **LXPLUS** installation:
-- run the installation following the README of [ilCinstall](https://github.com/eutelescope/iLCInstall)
+- run the installation following the README of [ilCinstall](https://github.com/eutelescope/iLCInstall) for LXPLUS
 - the `cvmfs` version uses a ROOT environment from CVMFS
 - a `standalone` version is currently not available due to ROOT issues
 
