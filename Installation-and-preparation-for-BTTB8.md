@@ -7,6 +7,9 @@ There are different options to use/install EUTelescope in advance:
 
 ...
 
+
+***
+
 ## Example files (in case of no AFS access)
 
 If you do not have an access to AFS, you can download the data files for the examples manually from https://desycloud.desy.de/index.php/s/RxrpCyQrMJycct5.
@@ -17,7 +20,8 @@ For today's tutorial, we will need only the following files:
 
 To access the downloaded files, please specify the location to the data files in the configuration file for the appropiate example you want to execute in the `NativePath`.
 E.g. for the noDUT example, the configuration file `config_DESY2018.cfg` should look in the beginning like this:
-```...
+```
+...
 [DEFAULT]
 BasePath	        = %(eutelescopepath)s/jobsub/examples/GBL_noDUT
 NativePath              = /ABSOLUTEPATH_TO_WHERE_THE_DATA_FILES_WERE_DOWNLOADED/
