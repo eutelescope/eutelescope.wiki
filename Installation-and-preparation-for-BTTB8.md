@@ -41,8 +41,17 @@ eutelescope/eutel-ubuntu18:latest
 - To analyse the output, please copy the output files to the `/output` folder as outside mounting point.
 
 ### **AFS**
-- ...
-
+- You can source a provided EUTelescope installation from AFS (not preferred option, maybe slow).
+- First, create a folder at your location and copy the examples files for analysis, e.g. for noDUT example:
+```
+cp -r /afs/desy.de/user/a/arling/public/ilcsoft/eutel_v02-00-00/Eutelescope/master/jobsub/examples/GBL_noDUT /PATH/YOU/WANT/
+```
+- You have to change now the `BasePath` in the corresponding configuration file to specify your path where you will run the analysis.
+- Finally, you can source the build environment of EUTelescope by:
+```
+source /afs/desy.de/user/a/arling/public/ilcsoft/eutel_v02-00-00/Eutelescope/master/build_env.sh
+```
+- Now, you are ready for performing your analysis.
 
 ***
 
