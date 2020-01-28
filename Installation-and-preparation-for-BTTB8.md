@@ -29,7 +29,16 @@ There are different options to install EUTelescope in advance:
 There are also different options to just use EUTelescope for the tutorial:
 
 ### **Docker**:
-- more to follow here...
+- We provide a number of Docker images set up on different operating systems, for the tutorial, you can use [this](https://hub.docker.com/repository/docker/eutelescope/eutel-ubuntu18).
+- To start an interactive session with bindings to the outside world by a input and output folder, you can just use this command:
+```
+docker run -it  \
+           --mount type=bind,source=ABSOLUTE_OUTPUTPATH,target=/output \
+           --mount type=bind,source=ABSOLUTE_INPUTPATH,target=/input,readonly \
+           eutelescope/eutel-ubuntu18:latest
+```
+- You start directly in the EUTelescope folder with an already set-up environment, moreover the needed data files for the examples are available.
+- To analyse the output, please copy the output files to the `/output` folder as outside mounting point.
 
 ### **AFS**
 - ...
