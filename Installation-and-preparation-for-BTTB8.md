@@ -30,6 +30,8 @@ There are also different options to just use EUTelescope for the tutorial:
 
 ### **Docker**:
 - We provide a number of Docker images set up on different operating systems, for the tutorial, you can use [this](https://hub.docker.com/repository/docker/eutelescope/eutel-ubuntu18).
+
+#### **Locally**
 - To start an interactive session with bindings to the outside world by a input and output folder, you can just use this command:
 ```
 docker run -it --mount type=bind,source=ABSOLUTE_OUTPUTPATH,target=/output eutelescope/eutel-ubuntu18:latest
@@ -37,16 +39,40 @@ docker run -it --mount type=bind,source=ABSOLUTE_OUTPUTPATH,target=/output eutel
 - You start directly in the EUTelescope folder with an already set-up environment, moreover the needed data files for the examples are available.
 - To analyse the output, please copy the output files to the `/output` folder as outside mounting point.
 
+#### **Singularity**
+- To start an interactive session you can just use this command:
+```
+docker run -it --mount type=bind,source=ABSOLUTE_OUTPUTPATH,target=/output eutelescope/eutel-ubuntu18:latest
+```
+- LXPLUS has some peculiarities with Singularity, e.g. AFS is already bound in and therefore can be used.
+- First, go to the EUTelescope installation with `cd $EUTELESCOPE` and source again with `source build_env.sh`.
+- Then, go to your AFS space and create an analysis folder there. Copy the files from the example and execute the reconstruction there. It is then already transported to the outside world.
+
 ### **AFS**
 - You can source a provided EUTelescope installation from AFS (not preferred option, maybe slow).
-- First, create a folder at your location and copy the examples files for analysis, e.g. for noDUT example:
+
+#### **AFS from NAF**
+- First, create a folder at your location and copy the examples files for analysis:
 ```
-cp -r /afs/desy.de/user/a/arling/public/ilcsoft/eutel_v02-00-00/Eutelescope/master/jobsub/examples/GBL_noDUT /PATH/YOU/WANT/
+cp -r /afs/desy.de/user/a/arling/public/ilcsoft/eutel_v02-00-00/Eutelescope/master/jobsub/examples/EXAMPLE /PATH/YOU/WANT/
 ```
 - You have to change now the `BasePath` in the corresponding configuration file to specify your path where you will run the analysis.
 - Finally, you can source the build environment of EUTelescope by:
 ```
 source /afs/desy.de/user/a/arling/public/ilcsoft/eutel_v02-00-00/Eutelescope/master/build_env.sh
+```
+- Now, you are ready for performing your analysis.
+
+#### **AFS from LXPLUS**
+- First, create a folder at your location and copy the examples files for analysis:
+```
+cp -r /afs/cern.ch/user/j/jaarling/public/BTTB8/eutel_v02-00-00/Eutelescope/master/jobsub/examples/EXAMPLE /PATH/YOU/WANT/
+```
+- You have to change now the `BasePath` in the corresponding configuration file to specify your path where you will run the analysis.
+- Finally, you can source the build environment of EUTelescope by:
+```
+source /afs/desy.de/user/a/arling/public/ilcsoft/eutel_v02-00-00/Eutelescope/master/build_env.sh
+source /afs/desy.de/user/a/arling/public/ilcsoft/eutel_v02-00-00/init_ilcsoft.sh
 ```
 - Now, you are ready for performing your analysis.
 
